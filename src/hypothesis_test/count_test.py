@@ -2,9 +2,9 @@ from abc import ABC, abstractmethod
 from typing import ClassVar
 
 import numpy as np
+from array_type import Int64Array
 from numpy.typing import ArrayLike
 
-from .array_types import IntArray
 from .data_validator import DataValidator
 from .result import HypothesisTestResult
 
@@ -50,7 +50,7 @@ class CountTest(ABC):
             or a frequency is negative, not finite, not an integer, or too large for a
             64-bit integer.
         """
-        frequencies: IntArray = DataValidator.to_counts(counts, "counts")
+        frequencies: Int64Array = DataValidator.to_counts(counts, "counts")
         if not self._has_shape(frequencies):
             expected: str = " x ".join(
                 "n" if length is None else str(length) for length in self.shape
@@ -67,30 +67,30 @@ class CountTest(ABC):
                 return HypothesisTestResult(statistic=None)
             return self._compute(frequencies)
 
-    def _has_shape(self, counts: IntArray) -> bool:
+    def _has_shape(self, counts: Int64Array) -> bool:
         return counts.ndim == len(self.shape) and all(
             length >= 2 if expected is None else length == expected
             for length, expected in zip(counts.shape, self.shape, strict=True)
         )
 
-    def _require_compatible(self, counts: IntArray) -> None:
+    def _require_compatible(self, counts: Int64Array) -> None:
         # Tests whose options fix part of the shape, such as the number of categories,
         # override this to raise ValueError.
         _ = counts
 
-    def _is_defined(self, counts: IntArray) -> bool:
+    def _is_defined(self, counts: Int64Array) -> bool:
         # Tests that are undefined for some data, such as empty categories, override this.
         _ = counts
         return True
 
     @abstractmethod
-    def _compute(self, counts: IntArray) -> HypothesisTestResult:
+    def _compute(self, counts: Int64Array) -> HypothesisTestResult:
         """
         Compute the test on validated data.
 
         Parameters
         ----------
-        counts : IntArray
+        counts : Int64Array
             The frequencies, not all zero.
 
         Returns

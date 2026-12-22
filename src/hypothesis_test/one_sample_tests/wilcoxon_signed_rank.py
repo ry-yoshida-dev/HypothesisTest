@@ -2,9 +2,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import stats
 
-from ..array_types import FloatArray
 from ..one_sample_test import OneSampleTest
 from ..options import Alternative
 from ..parameter_validator import ParameterValidator
@@ -39,11 +39,11 @@ class WilcoxonSignedRank(OneSampleTest):
         ParameterValidator.require_members(Alternative, alternative=self.alternative)
 
     @override
-    def _is_defined(self, sample: FloatArray) -> bool:
+    def _is_defined(self, sample: Float64Array) -> bool:
         return bool(np.any(sample != self.population_median))
 
     @override
-    def _compute(self, sample: FloatArray) -> HypothesisTestResult:
+    def _compute(self, sample: Float64Array) -> HypothesisTestResult:
         return HypothesisTestResult.from_outcome(
             stats.wilcoxon(
                 sample - self.population_median, alternative=self.alternative.option_name

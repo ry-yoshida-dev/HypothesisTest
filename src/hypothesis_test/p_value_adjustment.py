@@ -1,10 +1,9 @@
 from enum import Enum
 
 import numpy as np
+from array_type import Float64Array, Int64Array
 from numpy.typing import ArrayLike, NDArray
 from scipy import stats
-
-from .array_types import FloatArray, IntArray
 
 
 class PValueAdjustment(Enum):
@@ -33,7 +32,7 @@ class PValueAdjustment(Enum):
     BENJAMINI_HOCHBERG = "benjamini-hochberg"
     BENJAMINI_YEKUTIELI = "benjamini-yekutieli"
 
-    def adjust(self, p_values: ArrayLike) -> FloatArray:
+    def adjust(self, p_values: ArrayLike) -> Float64Array:
         """
         Adjust p-values.
 
@@ -44,7 +43,7 @@ class PValueAdjustment(Enum):
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The adjusted p-values, in the order of the input.
 
         Raises
@@ -59,7 +58,7 @@ class PValueAdjustment(Enum):
             raise TypeError(f"p_values must be numeric, got dtype {array.dtype}")
         if array.ndim != 1:
             raise ValueError(f"p_values must be 1-D, got shape {array.shape}")
-        values: FloatArray = array.astype(np.float64)
+        values: Float64Array = array.astype(np.float64)
         if not np.all((values >= 0) & (values <= 1)):
             raise ValueError("p_values must be in [0, 1]")
         if values.size == 0:
@@ -79,12 +78,12 @@ class PValueAdjustment(Enum):
                 )
 
     @staticmethod
-    def _holm(values: FloatArray) -> FloatArray:
+    def _holm(values: Float64Array) -> Float64Array:
         # The k-th smallest p-value is scaled by the number of hypotheses not yet
         # rejected, and the running maximum keeps the adjusted values monotonic.
-        order: IntArray = np.argsort(values, kind="stable")
-        multipliers: FloatArray = np.arange(values.size, 0, -1, dtype=np.float64)
-        scaled: FloatArray = np.minimum(np.maximum.accumulate(values[order] * multipliers), 1.0)
-        adjusted: FloatArray = np.empty_like(values)
+        order: Int64Array = np.argsort(values, kind="stable")
+        multipliers: Float64Array = np.arange(values.size, 0, -1, dtype=np.float64)
+        scaled: Float64Array = np.minimum(np.maximum.accumulate(values[order] * multipliers), 1.0)
+        adjusted: Float64Array = np.empty_like(values)
         adjusted[order] = scaled
         return adjusted

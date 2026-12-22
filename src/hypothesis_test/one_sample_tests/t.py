@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 
-from ..array_types import FloatArray
 from ..one_sample_test import OneSampleTest
 from ..options import Alternative
 from ..parameter_validator import ParameterValidator
@@ -41,11 +41,11 @@ class OneSampleT(OneSampleTest):
         ParameterValidator.require_open_unit_interval(confidence_level=self.confidence_level)
 
     @override
-    def _is_defined(self, sample: FloatArray) -> bool:
+    def _is_defined(self, sample: Float64Array) -> bool:
         return bool(np.ptp(sample) > 0)
 
     @override
-    def _compute(self, sample: FloatArray) -> HypothesisTestResult:
+    def _compute(self, sample: Float64Array) -> HypothesisTestResult:
         mean: float = float(np.mean(sample))
         standard_error: float = float(np.std(sample, ddof=1)) / math.sqrt(sample.size)
         if not math.isfinite(standard_error):

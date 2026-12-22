@@ -2,9 +2,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import stats
 
-from ..array_types import FloatArray
 from ..options import Alternative
 from ..parameter_validator import ParameterValidator
 from ..result import HypothesisTestResult
@@ -33,16 +33,16 @@ class BrunnerMunzel(TwoSampleTest):
         ParameterValidator.require_members(Alternative, alternative=self.alternative)
 
     @override
-    def _is_defined(self, first: FloatArray, second: FloatArray) -> bool:
+    def _is_defined(self, first: Float64Array, second: Float64Array) -> bool:
         # The variance estimate is built from these placements, so the statistic
         # has no reference distribution when neither sample's placements vary.
-        pooled_ranks: FloatArray = np.asarray(stats.rankdata(np.concatenate([first, second])))
-        first_placements: FloatArray = pooled_ranks[: first.size] - stats.rankdata(first)
-        second_placements: FloatArray = pooled_ranks[first.size :] - stats.rankdata(second)
+        pooled_ranks: Float64Array = np.asarray(stats.rankdata(np.concatenate([first, second])))
+        first_placements: Float64Array = pooled_ranks[: first.size] - stats.rankdata(first)
+        second_placements: Float64Array = pooled_ranks[first.size :] - stats.rankdata(second)
         return bool(np.ptp(first_placements) > 0 or np.ptp(second_placements) > 0)
 
     @override
-    def _compute(self, first: FloatArray, second: FloatArray) -> HypothesisTestResult:
+    def _compute(self, first: Float64Array, second: Float64Array) -> HypothesisTestResult:
         outcome = stats.brunnermunzel(first, second, alternative=self.alternative.option_name)
         # SciPy's statistic is positive when second tends to be larger. Subtracting
         # from zero keeps a zero statistic from turning into -0.0.

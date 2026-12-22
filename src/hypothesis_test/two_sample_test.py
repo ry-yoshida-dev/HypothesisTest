@@ -2,9 +2,9 @@ from abc import ABC, abstractmethod
 from typing import ClassVar
 
 import numpy as np
+from array_type import Float64Array
 from numpy.typing import ArrayLike
 
-from .array_types import FloatArray
 from .data_validator import DataValidator
 from .result import HypothesisTestResult
 
@@ -49,8 +49,8 @@ class TwoSampleTest(ABC):
         ValueError
             If a sample is not one-dimensional, is empty, or is not finite.
         """
-        first_values: FloatArray = DataValidator.to_sample(first, "first")
-        second_values: FloatArray = DataValidator.to_sample(second, "second")
+        first_values: Float64Array = DataValidator.to_sample(first, "first")
+        second_values: Float64Array = DataValidator.to_sample(second, "second")
         if min(first_values.size, second_values.size) < self.min_samples:
             return HypothesisTestResult(statistic=None)
         # Extreme or degenerate data that validation allows ends as NaN or infinity.
@@ -59,21 +59,21 @@ class TwoSampleTest(ABC):
                 return HypothesisTestResult(statistic=None)
             return self._compute(first_values, second_values)
 
-    def _is_defined(self, first: FloatArray, second: FloatArray) -> bool:
+    def _is_defined(self, first: Float64Array, second: Float64Array) -> bool:
         # Tests that are undefined for some data, such as constant samples, override this.
         _ = first, second
         return True
 
     @abstractmethod
-    def _compute(self, first: FloatArray, second: FloatArray) -> HypothesisTestResult:
+    def _compute(self, first: Float64Array, second: Float64Array) -> HypothesisTestResult:
         """
         Compute the test on validated data.
 
         Parameters
         ----------
-        first : FloatArray
+        first : Float64Array
             The first sample.
-        second : FloatArray
+        second : Float64Array
             The second sample.
 
         Returns

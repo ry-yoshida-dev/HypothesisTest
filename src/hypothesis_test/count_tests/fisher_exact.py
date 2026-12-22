@@ -2,10 +2,10 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Int64Array
 from scipy import stats
 from scipy.stats import contingency
 
-from ..array_types import IntArray
 from ..confidence_interval import ConfidenceInterval
 from ..count_test import CountTest
 from ..options import Alternative
@@ -41,11 +41,11 @@ class FisherExact(CountTest):
         ParameterValidator.require_open_unit_interval(confidence_level=self.confidence_level)
 
     @override
-    def _is_defined(self, counts: IntArray) -> bool:
+    def _is_defined(self, counts: Int64Array) -> bool:
         return bool(np.all(np.sum(counts, axis=0) > 0) and np.all(np.sum(counts, axis=1) > 0))
 
     @override
-    def _compute(self, counts: IntArray) -> HypothesisTestResult:
+    def _compute(self, counts: Int64Array) -> HypothesisTestResult:
         odds_ratio = contingency.odds_ratio(counts, kind="conditional")
         interval = odds_ratio.confidence_interval(
             confidence_level=self.confidence_level, alternative=self.alternative.option_name

@@ -2,9 +2,9 @@ from abc import ABC, abstractmethod
 from typing import ClassVar
 
 import numpy as np
+from array_type import Float64Array, Int64Array
 from numpy.typing import ArrayLike, NDArray
 
-from .array_types import FloatArray, IntArray
 from .data_validator import DataValidator
 from .result import HypothesisTestResult
 
@@ -60,7 +60,7 @@ class MultiSampleTest(ABC):
             raise ValueError(
                 f"{type(self).__name__} compares at least {self.min_groups} samples, got {len(samples)}"
             )
-        validated: list[FloatArray] = [
+        validated: list[Float64Array] = [
             DataValidator.to_sample(sample, f"sample {index}")
             for index, sample in enumerate(samples)
         ]
@@ -108,10 +108,10 @@ class MultiSampleTest(ABC):
             for independent samples; or a subject does not have exactly one
             observation in each sample.
         """
-        observations: FloatArray = DataValidator.to_sample(values, "values")
-        group_codes: IntArray = self._label_codes(groups, "groups", observations.shape)
+        observations: Float64Array = DataValidator.to_sample(values, "values")
+        group_codes: Int64Array = self._label_codes(groups, "groups", observations.shape)
         name: str = type(self).__name__
-        order: IntArray
+        order: Int64Array
         if not self.is_repeated_measures:
             if subjects is not None:
                 raise ValueError(f"{name} compares independent samples, so it takes no subjects")
@@ -119,40 +119,40 @@ class MultiSampleTest(ABC):
         else:
             if subjects is None:
                 raise ValueError(f"{name} compares repeated measures, so it requires subjects")
-            subject_codes: IntArray = self._label_codes(subjects, "subjects", observations.shape)
+            subject_codes: Int64Array = self._label_codes(subjects, "subjects", observations.shape)
             num_groups: int = int(group_codes.max()) + 1
             num_subjects: int = int(subject_codes.max()) + 1
-            cell_sizes: IntArray = np.bincount(
+            cell_sizes: Int64Array = np.bincount(
                 group_codes * num_subjects + subject_codes, minlength=num_groups * num_subjects
             )
             if np.any(cell_sizes != 1):
                 raise ValueError("each subject must have exactly one observation in each group")
             # Sorting by subject within each group aligns the i-th observations.
             order = np.lexsort((subject_codes, group_codes))
-        boundaries: IntArray = np.cumsum(np.bincount(group_codes))[:-1]
+        boundaries: Int64Array = np.cumsum(np.bincount(group_codes))[:-1]
         return self.run(*np.split(observations[order], boundaries))
 
     @staticmethod
-    def _label_codes(labels: ArrayLike, name: str, shape: tuple[int, ...]) -> IntArray:
+    def _label_codes(labels: ArrayLike, name: str, shape: tuple[int, ...]) -> Int64Array:
         array: NDArray[np.generic] = np.asarray(labels)
         if array.shape != shape:
             raise ValueError(f"{name} must have the shape of values {shape}, got {array.shape}")
-        codes: IntArray = np.unique(array, return_inverse=True)[1].astype(np.int64)
+        codes: Int64Array = np.unique(array, return_inverse=True)[1].astype(np.int64)
         return codes
 
-    def _is_defined(self, samples: list[FloatArray]) -> bool:
+    def _is_defined(self, samples: list[Float64Array]) -> bool:
         # Tests that are undefined for some data, such as constant samples, override this.
         _ = samples
         return True
 
     @abstractmethod
-    def _compute(self, samples: list[FloatArray]) -> HypothesisTestResult:
+    def _compute(self, samples: list[Float64Array]) -> HypothesisTestResult:
         """
         Compute the test on validated data.
 
         Parameters
         ----------
-        samples : list[FloatArray]
+        samples : list[Float64Array]
             The samples.
 
         Returns

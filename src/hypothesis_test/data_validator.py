@@ -1,7 +1,6 @@
 import numpy as np
+from array_type import Float64Array, Int64Array
 from numpy.typing import ArrayLike, NDArray
-
-from .array_types import FloatArray, IntArray
 
 
 class DataValidator:
@@ -10,7 +9,7 @@ class DataValidator:
     """
 
     @staticmethod
-    def to_sample(values: ArrayLike, name: str) -> FloatArray:
+    def to_sample(values: ArrayLike, name: str) -> Float64Array:
         """
         Convert observations into a one-dimensional float array.
 
@@ -23,7 +22,7 @@ class DataValidator:
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The observations.
 
         Raises
@@ -40,13 +39,13 @@ class DataValidator:
             raise ValueError(f"{name} must be 1-D, got shape {array.shape}")
         if array.size == 0:
             raise ValueError(f"{name} must not be empty")
-        sample: FloatArray = array.astype(np.float64)
+        sample: Float64Array = array.astype(np.float64)
         if not np.all(np.isfinite(sample)):
             raise ValueError(f"{name} must be finite")
         return sample
 
     @staticmethod
-    def to_counts(values: ArrayLike, name: str) -> IntArray:
+    def to_counts(values: ArrayLike, name: str) -> Int64Array:
         """
         Convert frequencies, such as a contingency table, into an integer array.
 
@@ -59,7 +58,7 @@ class DataValidator:
 
         Returns
         -------
-        IntArray
+        Int64Array
             The frequencies, with the shape of the input.
 
         Raises
@@ -73,7 +72,7 @@ class DataValidator:
         array: NDArray[np.generic] = np.asarray(values)
         if array.dtype.kind not in "iuf":
             raise TypeError(f"{name} must be numeric, got dtype {array.dtype}")
-        counts: FloatArray = array.astype(np.float64)
+        counts: Float64Array = array.astype(np.float64)
         if not np.all(np.isfinite(counts)):
             raise ValueError(f"{name} must be finite")
         if np.any(counts < 0):

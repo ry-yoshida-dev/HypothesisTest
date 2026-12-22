@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from typing import override
 
+from array_type import Int64Array
 from scipy import stats
 
-from ..array_types import IntArray
 from ..count_test import CountTest
 from ..options import McNemarVariant
 from ..parameter_validator import ParameterValidator
@@ -34,11 +34,11 @@ class McNemar(CountTest):
         ParameterValidator.require_members(McNemarVariant, variant=self.variant)
 
     @override
-    def _is_defined(self, counts: IntArray) -> bool:
+    def _is_defined(self, counts: Int64Array) -> bool:
         return bool(counts[0, 1] + counts[1, 0] > 0)
 
     @override
-    def _compute(self, counts: IntArray) -> HypothesisTestResult:
+    def _compute(self, counts: Int64Array) -> HypothesisTestResult:
         # SciPy has no McNemar test, so it follows the published formulas.
         first_discordant: int = int(counts[0, 1])
         second_discordant: int = int(counts[1, 0])

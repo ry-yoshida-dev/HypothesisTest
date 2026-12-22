@@ -1,8 +1,8 @@
 import numpy as np
+from array_type import Float64Array
 from numpy.typing import ArrayLike, NDArray
 from scipy import stats
 
-from .array_types import FloatArray
 from .options import Alternative
 from .parameter_validator import ParameterValidator
 
@@ -46,7 +46,7 @@ class NormalDistribution:
                 return float(stats.norm.cdf(statistic))
 
     @staticmethod
-    def p_values(statistics: ArrayLike, alternative: Alternative) -> FloatArray:
+    def p_values(statistics: ArrayLike, alternative: Alternative) -> Float64Array:
         """
         Get the p-values of z statistics.
 
@@ -59,7 +59,7 @@ class NormalDistribution:
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The p-values in the order of the input; NaN where the statistic is NaN.
 
         Raises
@@ -75,7 +75,7 @@ class NormalDistribution:
             raise TypeError(f"statistics must be numeric, got dtype {array.dtype}")
         if array.ndim != 1:
             raise ValueError(f"statistics must be 1-D, got shape {array.shape}")
-        values: FloatArray = array.astype(np.float64)
+        values: Float64Array = array.astype(np.float64)
         match alternative:
             case Alternative.TWO_SIDED:
                 return np.asarray(2 * stats.norm.sf(np.abs(values)), dtype=np.float64)

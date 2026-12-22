@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array, Int64Array
 from scipy import stats
 
-from ..array_types import FloatArray, IntArray
 from ..count_test import CountTest
 from ..options import DivergenceStatistic
 from ..parameter_validator import ParameterValidator
@@ -51,20 +51,20 @@ class ChiSquareGoodnessOfFit(CountTest):
             )
 
     @override
-    def _require_compatible(self, counts: IntArray) -> None:
+    def _require_compatible(self, counts: Int64Array) -> None:
         if self.expected_proportions is not None and len(self.expected_proportions) != counts.size:
             raise ValueError(
                 f"counts has {counts.size} categories, but expected_proportions has {len(self.expected_proportions)}"
             )
 
     @override
-    def _compute(self, counts: IntArray) -> HypothesisTestResult:
-        proportions: FloatArray = (
+    def _compute(self, counts: Int64Array) -> HypothesisTestResult:
+        proportions: Float64Array = (
             np.full(counts.size, 1 / counts.size)
             if self.expected_proportions is None
             else np.array(self.expected_proportions, dtype=np.float64)
         )
-        expected: FloatArray = proportions / np.sum(proportions) * np.sum(counts)
+        expected: Float64Array = proportions / np.sum(proportions) * np.sum(counts)
         return HypothesisTestResult.from_outcome(
             stats.power_divergence(counts, expected, lambda_=self.divergence.option_name),
             degrees_of_freedom=(counts.size - 1,),

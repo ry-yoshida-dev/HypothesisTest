@@ -2,9 +2,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Int64Array
 from scipy import stats
 
-from ..array_types import IntArray
 from ..count_test import CountTest
 from ..options import DivergenceStatistic
 from ..parameter_validator import ParameterValidator
@@ -39,11 +39,11 @@ class ChiSquareIndependence(CountTest):
         ParameterValidator.require_booleans(is_corrected=self.is_corrected)
 
     @override
-    def _is_defined(self, counts: IntArray) -> bool:
+    def _is_defined(self, counts: Int64Array) -> bool:
         return bool(np.all(np.sum(counts, axis=0) > 0) and np.all(np.sum(counts, axis=1) > 0))
 
     @override
-    def _compute(self, counts: IntArray) -> HypothesisTestResult:
+    def _compute(self, counts: Int64Array) -> HypothesisTestResult:
         outcome = stats.chi2_contingency(
             counts, correction=self.is_corrected, lambda_=self.divergence.option_name
         )

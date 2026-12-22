@@ -2,9 +2,9 @@ from abc import ABC, abstractmethod
 from typing import ClassVar
 
 import numpy as np
+from array_type import Float64Array
 from numpy.typing import ArrayLike
 
-from .array_types import FloatArray
 from .data_validator import DataValidator
 from .result import HypothesisTestResult
 
@@ -73,15 +73,15 @@ class OneSampleTest(ABC):
         ValueError
             If an observation set is invalid as for `run`, or the two are not aligned.
         """
-        first_values: FloatArray = DataValidator.to_sample(first, "first")
-        second_values: FloatArray = DataValidator.to_sample(second, "second")
+        first_values: Float64Array = DataValidator.to_sample(first, "first")
+        second_values: Float64Array = DataValidator.to_sample(second, "second")
         if first_values.size != second_values.size:
             raise ValueError(
                 f"first and second must have the same length, got {first_values.size} and {second_values.size}"
             )
         return self._run_validated(first_values - second_values)
 
-    def _run_validated(self, sample: FloatArray) -> HypothesisTestResult:
+    def _run_validated(self, sample: Float64Array) -> HypothesisTestResult:
         if sample.size < self.min_samples:
             return HypothesisTestResult(statistic=None)
         # Extreme or degenerate data that validation allows ends as NaN or infinity.
@@ -90,19 +90,19 @@ class OneSampleTest(ABC):
                 return HypothesisTestResult(statistic=None)
             return self._compute(sample)
 
-    def _is_defined(self, sample: FloatArray) -> bool:
+    def _is_defined(self, sample: Float64Array) -> bool:
         # Tests that are undefined for some data, such as constant samples, override this.
         _ = sample
         return True
 
     @abstractmethod
-    def _compute(self, sample: FloatArray) -> HypothesisTestResult:
+    def _compute(self, sample: Float64Array) -> HypothesisTestResult:
         """
         Compute the test on validated data.
 
         Parameters
         ----------
-        sample : FloatArray
+        sample : Float64Array
             The observations.
 
         Returns

@@ -2,9 +2,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import stats
 
-from ..array_types import FloatArray
 from ..options import Alternative
 from ..parameter_validator import ParameterValidator
 from ..result import HypothesisTestResult
@@ -39,11 +39,11 @@ class MannWhitneyU(TwoSampleTest):
         ParameterValidator.require_booleans(is_continuity_corrected=self.is_continuity_corrected)
 
     @override
-    def _is_defined(self, first: FloatArray, second: FloatArray) -> bool:
+    def _is_defined(self, first: Float64Array, second: Float64Array) -> bool:
         return bool(np.ptp(np.concatenate([first, second])) > 0)
 
     @override
-    def _compute(self, first: FloatArray, second: FloatArray) -> HypothesisTestResult:
+    def _compute(self, first: Float64Array, second: Float64Array) -> HypothesisTestResult:
         return HypothesisTestResult.from_outcome(
             stats.mannwhitneyu(
                 first,

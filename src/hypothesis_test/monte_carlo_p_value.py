@@ -1,9 +1,9 @@
 from typing import cast
 
 import numpy as np
+from array_type import Float64Array, Int64Array
 from numpy.typing import ArrayLike, NDArray
 
-from .array_types import FloatArray, IntArray
 from .options import Alternative
 from .parameter_validator import ParameterValidator
 
@@ -27,7 +27,7 @@ class MonteCarloPValue:
     """
 
     @staticmethod
-    def count_extremes(observed: ArrayLike, simulated: ArrayLike) -> tuple[IntArray, IntArray]:
+    def count_extremes(observed: ArrayLike, simulated: ArrayLike) -> tuple[Int64Array, Int64Array]:
         """
         Count the simulated statistics at or beyond each observed statistic on either side.
 
@@ -43,7 +43,7 @@ class MonteCarloPValue:
 
         Returns
         -------
-        tuple[IntArray, IntArray]
+        tuple[Int64Array, Int64Array]
             Per observation, the number of simulated statistics greater than or equal to the
             observed one, and the number less than or equal to it; both of shape (n,).
 
@@ -55,8 +55,8 @@ class MonteCarloPValue:
             If the shapes do not match, an observed statistic is not finite, or a simulated
             statistic is NaN.
         """
-        observed_array: FloatArray = MonteCarloPValue._as_floats("observed", observed)
-        simulated_array: FloatArray = MonteCarloPValue._as_floats("simulated", simulated)
+        observed_array: Float64Array = MonteCarloPValue._as_floats("observed", observed)
+        simulated_array: Float64Array = MonteCarloPValue._as_floats("simulated", simulated)
         if observed_array.ndim != 1:
             raise ValueError(f"observed must be 1-D, got shape {observed_array.shape}")
         if simulated_array.ndim != 2 or simulated_array.shape[0] != observed_array.size:
@@ -67,11 +67,11 @@ class MonteCarloPValue:
             raise ValueError("observed must be finite")
         if np.isnan(simulated_array).any():
             raise ValueError("simulated must not contain NaN")
-        tolerance: FloatArray = 1e-10 * np.maximum(1.0, np.abs(observed_array))
-        greater: IntArray = np.sum(
+        tolerance: Float64Array = 1e-10 * np.maximum(1.0, np.abs(observed_array))
+        greater: Int64Array = np.sum(
             simulated_array >= (observed_array - tolerance)[:, None], axis=1, dtype=np.int64
         )
-        less: IntArray = np.sum(
+        less: Int64Array = np.sum(
             simulated_array <= (observed_array + tolerance)[:, None], axis=1, dtype=np.int64
         )
         return greater, less
@@ -82,7 +82,7 @@ class MonteCarloPValue:
         less_counts: ArrayLike,
         simulations: int,
         alternative: Alternative,
-    ) -> FloatArray:
+    ) -> Float64Array:
         """
         Get the p-values from counts of extreme simulated statistics.
 
@@ -101,7 +101,7 @@ class MonteCarloPValue:
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The p-values, at least ``1 / (simulations + 1)`` and at most 1.
 
         Raises
@@ -122,18 +122,20 @@ class MonteCarloPValue:
         if simulations < 1:
             raise ValueError(f"simulations must be at least 1, got {simulations}")
         ParameterValidator.require_members(Alternative, alternative=alternative)
-        greater_array: IntArray = MonteCarloPValue._as_counts(
+        greater_array: Int64Array = MonteCarloPValue._as_counts(
             "greater_counts", greater_counts, simulations
         )
-        less_array: IntArray = MonteCarloPValue._as_counts("less_counts", less_counts, simulations)
+        less_array: Int64Array = MonteCarloPValue._as_counts(
+            "less_counts", less_counts, simulations
+        )
         if greater_array.shape != less_array.shape:
             raise ValueError(
                 "greater_counts and less_counts must have the same shape, "
                 f"got {greater_array.shape} and {less_array.shape}"
             )
         denominator: float = float(simulations) + 1.0
-        greater: FloatArray = (greater_array.astype(np.float64) + 1.0) / denominator
-        less: FloatArray = (less_array.astype(np.float64) + 1.0) / denominator
+        greater: Float64Array = (greater_array.astype(np.float64) + 1.0) / denominator
+        less: Float64Array = (less_array.astype(np.float64) + 1.0) / denominator
         match alternative:
             case Alternative.GREATER:
                 return greater
@@ -170,7 +172,7 @@ class MonteCarloPValue:
             one-dimensional or are empty, or a simulated statistic is NaN.
         """
         ParameterValidator.require_finite_numbers(observed=observed)
-        simulated_array: FloatArray = MonteCarloPValue._as_floats("simulated", simulated)
+        simulated_array: Float64Array = MonteCarloPValue._as_floats("simulated", simulated)
         if simulated_array.ndim != 1:
             raise ValueError(f"simulated must be 1-D, got shape {simulated_array.shape}")
         if simulated_array.size == 0:
@@ -183,7 +185,7 @@ class MonteCarloPValue:
         )
 
     @staticmethod
-    def _as_floats(name: str, values: ArrayLike) -> FloatArray:
+    def _as_floats(name: str, values: ArrayLike) -> Float64Array:
         array: NDArray[np.generic] = np.asarray(values)
         if array.dtype.kind not in "iuf":
             raise TypeError(f"{name} must be numeric, got dtype {array.dtype}")
@@ -191,14 +193,14 @@ class MonteCarloPValue:
         return array.astype(np.float64, copy=False)
 
     @staticmethod
-    def _as_counts(name: str, counts: ArrayLike, simulations: int) -> IntArray:
+    def _as_counts(name: str, counts: ArrayLike, simulations: int) -> Int64Array:
         array: NDArray[np.generic] = np.asarray(counts)
         # An empty list becomes a float array, which holds no non-integer count.
         if array.dtype.kind not in "iu" and array.size > 0:
             raise TypeError(f"{name} must be integers, got dtype {array.dtype}")
         if array.ndim != 1:
             raise ValueError(f"{name} must be 1-D, got shape {array.shape}")
-        values: IntArray = array.astype(np.int64)
+        values: Int64Array = array.astype(np.int64)
         if not np.all((values >= 0) & (values <= simulations)):
             raise ValueError(f"{name} must be in [0, {simulations}]")
         return values

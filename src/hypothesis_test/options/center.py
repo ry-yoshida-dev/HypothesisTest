@@ -2,8 +2,7 @@ from enum import Enum
 from typing import Literal
 
 import numpy as np
-
-from ..array_types import FloatArray
+from array_type import Float64Array
 
 
 class Center(Enum):
@@ -39,13 +38,13 @@ class Center(Enum):
             case Center.MEDIAN:
                 return "median"
 
-    def locate(self, sample: FloatArray) -> float:
+    def locate(self, sample: Float64Array) -> float:
         """
         Get the center of a sample.
 
         Parameters
         ----------
-        sample : FloatArray
+        sample : Float64Array
             The observations.
 
         Returns

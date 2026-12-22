@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from typing import override
 
+from array_type import Int64Array
 from scipy import stats
 
-from ..array_types import IntArray
 from ..confidence_interval import ConfidenceInterval
 from ..count_test import CountTest
 from ..options import Alternative
@@ -43,7 +43,7 @@ class Binomial(CountTest):
         ParameterValidator.require_members(Alternative, alternative=self.alternative)
 
     @override
-    def _compute(self, counts: IntArray) -> HypothesisTestResult:
+    def _compute(self, counts: Int64Array) -> HypothesisTestResult:
         num_successes: int = int(counts[0])
         outcome = stats.binomtest(
             num_successes,

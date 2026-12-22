@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 
-from ..array_types import FloatArray
 from ..options import Alternative
 from ..parameter_validator import ParameterValidator
 from ..result import HypothesisTestResult
@@ -46,11 +46,11 @@ class TwoSampleT(TwoSampleTest):
         ParameterValidator.require_open_unit_interval(confidence_level=self.confidence_level)
 
     @override
-    def _is_defined(self, first: FloatArray, second: FloatArray) -> bool:
+    def _is_defined(self, first: Float64Array, second: Float64Array) -> bool:
         return bool(np.ptp(first) > 0 or np.ptp(second) > 0)
 
     @override
-    def _compute(self, first: FloatArray, second: FloatArray) -> HypothesisTestResult:
+    def _compute(self, first: Float64Array, second: Float64Array) -> HypothesisTestResult:
         # SciPy's test has no hypothesized difference, and warns on a constant sample
         # that leaves the test well defined.
         first_size: int = first.size

@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from typing import override
 
+from array_type import Float64Array
 from scipy import stats
 
-from ..array_types import FloatArray
 from ..result import HypothesisTestResult
 from ..two_sample_test import TwoSampleTest
 
@@ -20,5 +20,5 @@ class CramerVonMises(TwoSampleTest):
     """
 
     @override
-    def _compute(self, first: FloatArray, second: FloatArray) -> HypothesisTestResult:
+    def _compute(self, first: Float64Array, second: Float64Array) -> HypothesisTestResult:
         return HypothesisTestResult.from_outcome(stats.cramervonmises_2samp(first, second))
