@@ -6,10 +6,10 @@ HypothesisTest (`hypothesis_test`) is a Python package of statistical hypothesis
 
 | Group | Data | Tests |
 | --- | --- | --- |
-| [One sample](src/hypothesis_test/one_sample_tests/README.md) | One sample, or the differences of paired samples | `OneSampleT`, `WilcoxonSignedRank`, `Sign`, `ShapiroWilk`, `DAgostinoPearson`, `JarqueBera` |
-| [Two samples](src/hypothesis_test/two_sample_tests/README.md) | Two independent samples | `TwoSampleT`, `MannWhitneyU`, `BrunnerMunzel`, `KolmogorovSmirnov`, `CramerVonMises` |
-| [Multiple samples](src/hypothesis_test/multi_sample_tests/README.md) | Several samples, or repeated measures of the same subjects | `OneWayAnova`, `AlexanderGovern`, `KruskalWallis`, `Friedman`, `Levene`, `Bartlett`, `FlignerKilleen` |
-| [Counts](src/hypothesis_test/count_tests/README.md) | Frequencies of categories or contingency tables | `ChiSquareGoodnessOfFit`, `ChiSquareIndependence`, `FisherExact`, `McNemar`, `Binomial` |
+| [One sample](src/hypothesis_test/data_shapes/one_sample/README.md) | One sample, or the differences of paired samples | `OneSampleT`, `WilcoxonSignedRank`, `Sign`, `ShapiroWilk`, `DAgostinoPearson`, `JarqueBera` |
+| [Two samples](src/hypothesis_test/data_shapes/two_sample/README.md) | Two independent samples | `TwoSampleT`, `MannWhitneyU`, `BrunnerMunzel`, `KolmogorovSmirnov`, `CramerVonMises` |
+| [Multiple samples](src/hypothesis_test/data_shapes/multi_sample/README.md) | Several samples, or repeated measures of the same subjects | `OneWayAnova`, `AlexanderGovern`, `KruskalWallis`, `Friedman`, `Levene`, `Bartlett`, `FlignerKilleen` |
+| [Counts](src/hypothesis_test/data_shapes/count/README.md) | Frequencies of categories or contingency tables | `ChiSquareGoodnessOfFit`, `ChiSquareIndependence`, `FisherExact`, `McNemar`, `Binomial` |
 
 `PValueAdjustment` corrects the p-values of several tests for multiple comparisons by the Bonferroni, Holm, Benjamini-Hochberg, or Benjamini-Yekutieli method. `NormalDistribution` gives the p-values of z statistics, and `MonteCarloPValue` those of statistics against statistics simulated under the null hypothesis, as in permutation tests.
 
@@ -47,4 +47,16 @@ from hypothesis_test import FisherExact, PValueAdjustment
 
 print(FisherExact().run([[8, 2], [1, 5]]).confidence_interval)
 print(PValueAdjustment.HOLM.adjust([0.01, 0.04, 0.03]))
+```
+
+Build a test from a config section that names the method and its options, as in a Hydra config; the package's `config/` folder holds a preset of every test:
+
+```python
+from dataclass_initializer import DataclassInitializer
+from omegaconf import OmegaConf
+from hypothesis_test import TwoSampleMethodConfig
+
+cfg = OmegaConf.create({"method": "MannWhitneyU", "parameters": {"alternative": "greater"}})
+test = DataclassInitializer.build(TwoSampleMethodConfig, cfg).build_test()
+print(test.run(treated, control).p_value)
 ```

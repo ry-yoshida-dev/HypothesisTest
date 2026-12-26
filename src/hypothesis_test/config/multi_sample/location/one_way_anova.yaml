@@ -1,0 +1,3 @@
+method: OneWayAnova
+parameters:
+  is_variance_equal: false

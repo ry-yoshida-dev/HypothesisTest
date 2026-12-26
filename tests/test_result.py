@@ -10,7 +10,7 @@ def test_result_nan_statistic_is_undefined_and_clears_the_rest() -> None:
     result = HypothesisTestResult(
         statistic=math.nan,
         p_value=0.5,
-        degrees_of_freedom=(3.0,),
+        degrees_of_freedom=3.0,
         confidence_interval=ConfidenceInterval(low=0.0, high=1.0, level=0.95),
     )
     assert result == HypothesisTestResult(statistic=None)
@@ -33,17 +33,26 @@ def test_result_rejects_p_values_outside_the_unit_interval(p_value: float) -> No
 
 
 def test_result_degrees_of_freedom_are_floats() -> None:
-    result = HypothesisTestResult(statistic=1.0, degrees_of_freedom=(2, 10))
-    assert result.degrees_of_freedom == (2.0, 10.0)
-    assert all(isinstance(value, float) for value in result.degrees_of_freedom)
+    result = HypothesisTestResult(
+        statistic=1.0, degrees_of_freedom=2, denominator_degrees_of_freedom=10
+    )
+    assert result.degrees_of_freedom == 2.0
+    assert isinstance(result.degrees_of_freedom, float)
+    assert result.denominator_degrees_of_freedom == 10.0
+    assert isinstance(result.denominator_degrees_of_freedom, float)
+
+
+def test_result_denominator_degrees_of_freedom_require_degrees_of_freedom() -> None:
+    with pytest.raises(ValueError, match="denominator_degrees_of_freedom"):
+        HypothesisTestResult(statistic=1.0, denominator_degrees_of_freedom=10.0)
 
 
 def test_result_from_outcome_copies_statistic_and_p_value() -> None:
     outcome = stats.ttest_1samp([1.0, 2.0, 4.0], 0.0)
-    result = HypothesisTestResult.from_outcome(outcome, degrees_of_freedom=(2,))
+    result = HypothesisTestResult.from_outcome(outcome, degrees_of_freedom=2)
     assert result.statistic == pytest.approx(float(outcome.statistic))
     assert result.p_value == pytest.approx(float(outcome.pvalue))
-    assert result.degrees_of_freedom == (2.0,)
+    assert result.degrees_of_freedom == 2.0
 
 
 @pytest.mark.parametrize(
