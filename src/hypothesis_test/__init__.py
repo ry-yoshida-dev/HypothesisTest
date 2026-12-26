@@ -1,43 +1,48 @@
-from .confidence_interval import ConfidenceInterval
-from .count_test import CountTest
-from .count_tests import (
-    Binomial,
-    ChiSquareGoodnessOfFit,
-    ChiSquareIndependence,
-    FisherExact,
-    McNemar,
-)
-from .monte_carlo_p_value import MonteCarloPValue
-from .multi_sample_test import MultiSampleTest
-from .multi_sample_tests import (
+from .data_shapes import (
     AlexanderGovern,
     Bartlett,
+    Binomial,
+    BrunnerMunzel,
+    ChiSquareGoodnessOfFit,
+    ChiSquareIndependence,
+    CountTest,
+    CramerVonMises,
+    DAgostinoPearson,
+    FisherExact,
     FlignerKilleen,
     Friedman,
+    JarqueBera,
+    KolmogorovSmirnov,
     KruskalWallis,
     Levene,
-    OneWayAnova,
-)
-from .normal_distribution import NormalDistribution
-from .one_sample_test import OneSampleTest
-from .one_sample_tests import (
-    DAgostinoPearson,
-    JarqueBera,
+    MannWhitneyU,
+    McNemar,
+    MultiSampleTest,
     OneSampleT,
+    OneSampleTest,
+    OneWayAnova,
     ShapiroWilk,
     Sign,
+    TwoSampleT,
+    TwoSampleTest,
     WilcoxonSignedRank,
 )
-from .options import Alternative, Center, DivergenceStatistic, McNemarVariant
-from .p_value_adjustment import PValueAdjustment
-from .result import HypothesisTestResult
-from .two_sample_test import TwoSampleTest
-from .two_sample_tests import (
-    BrunnerMunzel,
-    CramerVonMises,
-    KolmogorovSmirnov,
-    MannWhitneyU,
-    TwoSampleT,
+from .distributions import (
+    NormalDistribution,
+)
+from .options import (
+    Alternative,
+    Center,
+    DivergenceStatistic,
+    McNemarVariant,
+)
+from .p_values import (
+    MonteCarloPValue,
+    PValueAdjustment,
+)
+from .results import (
+    ConfidenceInterval,
+    HypothesisTestResult,
 )
 
 __all__ = [
