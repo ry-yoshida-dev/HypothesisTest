@@ -5,9 +5,10 @@ from hypothesis_test import Alternative, MonteCarloPValue
 
 
 def test_monte_carlo_p_value_counts_extremes_per_observation() -> None:
-    greater, less = MonteCarloPValue.count_extremes(
+    counts = MonteCarloPValue.count_extremes(
         [2.0, 10.0], [[1.0, 2.0, 3.0, 4.0], [1.0, 2.0, 3.0, 4.0]]
     )
+    greater, less = counts.greater, counts.less
     # Ties count on both sides.
     assert greater.tolist() == [3, 0]
     assert less.tolist() == [2, 4]
@@ -16,10 +17,12 @@ def test_monte_carlo_p_value_counts_extremes_per_observation() -> None:
 def test_monte_carlo_p_value_counts_ties_within_a_relative_tolerance() -> None:
     observed: float = 1e6
     tied: float = observed * (1 + 1e-12)
-    greater, less = MonteCarloPValue.count_extremes([observed], [[tied, tied]])
+    counts = MonteCarloPValue.count_extremes([observed], [[tied, tied]])
+    greater, less = counts.greater, counts.less
     assert greater.tolist() == [2]
     assert less.tolist() == [2]
-    greater, less = MonteCarloPValue.count_extremes([observed], [[observed * (1 + 1e-6)]])
+    counts = MonteCarloPValue.count_extremes([observed], [[observed * (1 + 1e-6)]])
+    greater, less = counts.greater, counts.less
     assert (greater.tolist(), less.tolist()) == ([1], [0])
 
 
@@ -31,13 +34,11 @@ def test_monte_carlo_p_value_blockwise_counts_equal_one_shot_counts() -> None:
     greater = np.zeros(7, dtype=np.int64)
     less = np.zeros(7, dtype=np.int64)
     for start in range(0, 100, 30):
-        block_greater, block_less = MonteCarloPValue.count_extremes(
-            observed, simulated[:, start : start + 30]
-        )
-        greater += block_greater
-        less += block_less
-    np.testing.assert_array_equal(greater, expected[0])
-    np.testing.assert_array_equal(less, expected[1])
+        block = MonteCarloPValue.count_extremes(observed, simulated[:, start : start + 30])
+        greater += block.greater
+        less += block.less
+    np.testing.assert_array_equal(greater, expected.greater)
+    np.testing.assert_array_equal(less, expected.less)
 
 
 def test_monte_carlo_p_value_from_counts_adds_the_observed_statistic() -> None:
@@ -78,7 +79,8 @@ def test_monte_carlo_p_value_from_simulations_follows_the_alternative() -> None:
 def test_monte_carlo_p_value_from_simulations_matches_counting_then_converting() -> None:
     rng = np.random.default_rng(1)
     simulated = rng.normal(size=200)
-    greater, less = MonteCarloPValue.count_extremes([0.3], simulated[None, :])
+    counts = MonteCarloPValue.count_extremes([0.3], simulated[None, :])
+    greater, less = counts.greater, counts.less
     expected = MonteCarloPValue.from_counts(greater, less, 200, Alternative.TWO_SIDED)
     assert MonteCarloPValue.from_simulations(0.3, simulated, Alternative.TWO_SIDED) == expected[0]
 
@@ -101,7 +103,8 @@ def test_monte_carlo_p_value_count_extremes_rejects_invalid_input() -> None:
 
 
 def test_monte_carlo_p_value_counts_infinite_simulated_statistics_as_extreme() -> None:
-    greater, less = MonteCarloPValue.count_extremes([1.0], [[np.inf, -np.inf, 0.0]])
+    counts = MonteCarloPValue.count_extremes([1.0], [[np.inf, -np.inf, 0.0]])
+    greater, less = counts.greater, counts.less
     assert (greater.tolist(), less.tolist()) == ([1], [2])
 
 

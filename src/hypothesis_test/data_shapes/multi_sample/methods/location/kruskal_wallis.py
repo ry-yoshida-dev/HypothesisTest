@@ -27,5 +27,5 @@ class KruskalWallis(MultiSampleTest):
     @override
     def _compute(self, samples: list[Float64Array]) -> HypothesisTestResult:
         return HypothesisTestResult.from_outcome(
-            stats.kruskal(*samples), degrees_of_freedom=(len(samples) - 1,)
+            stats.kruskal(*samples), degrees_of_freedom=len(samples) - 1
         )

@@ -47,4 +47,4 @@ class ChiSquareIndependence(CountTest):
         outcome = stats.chi2_contingency(
             counts, correction=self.is_corrected, lambda_=self.divergence.option_name
         )
-        return HypothesisTestResult.from_outcome(outcome, degrees_of_freedom=(float(outcome.dof),))
+        return HypothesisTestResult.from_outcome(outcome, degrees_of_freedom=float(outcome.dof))

@@ -39,5 +39,5 @@ class FlignerKilleen(MultiSampleTest):
     def _compute(self, samples: list[Float64Array]) -> HypothesisTestResult:
         return HypothesisTestResult.from_outcome(
             stats.fligner(*samples, center=self.center.option_name),
-            degrees_of_freedom=(len(samples) - 1,),
+            degrees_of_freedom=len(samples) - 1,
         )

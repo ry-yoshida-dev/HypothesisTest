@@ -43,5 +43,6 @@ class Levene(MultiSampleTest):
         num_observations: int = sum(sample.size for sample in samples)
         return HypothesisTestResult.from_outcome(
             stats.levene(*samples, center=self.center.option_name),
-            degrees_of_freedom=(len(samples) - 1, num_observations - len(samples)),
+            degrees_of_freedom=len(samples) - 1,
+            denominator_degrees_of_freedom=num_observations - len(samples),
         )

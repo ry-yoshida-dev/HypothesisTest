@@ -1,4 +1,5 @@
 from .adjustment import PValueAdjustment
+from .extreme_counts import ExtremeCounts
 from .monte_carlo import MonteCarloPValue
 
-__all__ = ["MonteCarloPValue", "PValueAdjustment"]
+__all__ = ["ExtremeCounts", "MonteCarloPValue", "PValueAdjustment"]

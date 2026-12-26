@@ -29,5 +29,5 @@ class Friedman(MultiSampleTest):
     @override
     def _compute(self, samples: list[Float64Array]) -> HypothesisTestResult:
         return HypothesisTestResult.from_outcome(
-            stats.friedmanchisquare(*samples), degrees_of_freedom=(len(samples) - 1,)
+            stats.friedmanchisquare(*samples), degrees_of_freedom=len(samples) - 1
         )

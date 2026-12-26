@@ -63,5 +63,5 @@ class McNemar(CountTest):
         return HypothesisTestResult(
             statistic=statistic,
             p_value=float(stats.chi2.sf(statistic, 1)),
-            degrees_of_freedom=(1,),
+            degrees_of_freedom=1,
         )

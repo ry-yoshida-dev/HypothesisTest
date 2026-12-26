@@ -31,7 +31,7 @@ def test_goodness_of_fit_matches_the_pearson_formula() -> None:
     statistic: float = float(np.sum((observed - expected) ** 2 / expected))
     assert result.statistic == pytest.approx(statistic)
     assert result.p_value == pytest.approx(float(stats.chi2.sf(statistic, 2)))
-    assert result.degrees_of_freedom == (2.0,)
+    assert result.degrees_of_freedom == 2.0
 
 
 def test_goodness_of_fit_defaults_to_equal_proportions_and_takes_the_g_statistic() -> None:
@@ -60,7 +60,7 @@ def test_independence_matches_the_pearson_formula() -> None:
     expected = np.outer(observed.sum(axis=1), observed.sum(axis=0)) / observed.sum()
     result = ChiSquareIndependence().run(TABLE)
     assert result.statistic == pytest.approx(float(np.sum((observed - expected) ** 2 / expected)))
-    assert result.degrees_of_freedom == (2.0,)
+    assert result.degrees_of_freedom == 2.0
 
 
 def test_independence_applies_yates_correction_to_two_by_two_tables() -> None:
@@ -115,7 +115,7 @@ def test_mcnemar_chi_square_matches_the_formula(variant: McNemarVariant, expecte
     result = McNemar(variant=variant).run([[30, 9], [2, 25]])
     assert result.statistic == pytest.approx(expected)
     assert result.p_value == pytest.approx(float(stats.chi2.sf(expected, 1)))
-    assert result.degrees_of_freedom == (1.0,)
+    assert result.degrees_of_freedom == 1.0
 
 
 def test_mcnemar_correction_never_overshoots_balanced_counts() -> None:

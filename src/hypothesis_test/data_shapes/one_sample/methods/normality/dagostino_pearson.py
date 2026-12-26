@@ -26,4 +26,4 @@ class DAgostinoPearson(OneSampleTest):
 
     @override
     def _compute(self, sample: Float64Array) -> HypothesisTestResult:
-        return HypothesisTestResult.from_outcome(stats.normaltest(sample), degrees_of_freedom=(2,))
+        return HypothesisTestResult.from_outcome(stats.normaltest(sample), degrees_of_freedom=2)

@@ -56,7 +56,7 @@ class OneSampleT(OneSampleTest):
         return HypothesisTestResult(
             statistic=statistic,
             p_value=distribution.p_value(statistic, self.alternative),
-            degrees_of_freedom=(distribution.degrees_of_freedom,),
+            degrees_of_freedom=distribution.degrees_of_freedom,
             confidence_interval=distribution.confidence_interval(
                 mean, standard_error, self.alternative, self.confidence_level
             ),

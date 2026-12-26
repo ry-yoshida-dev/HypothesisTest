@@ -67,5 +67,5 @@ class ChiSquareGoodnessOfFit(CountTest):
         expected: Float64Array = proportions / np.sum(proportions) * np.sum(counts)
         return HypothesisTestResult.from_outcome(
             stats.power_divergence(counts, expected, lambda_=self.divergence.option_name),
-            degrees_of_freedom=(counts.size - 1,),
+            degrees_of_freedom=counts.size - 1,
         )

@@ -37,6 +37,7 @@ from .options import (
     McNemarVariant,
 )
 from .p_values import (
+    ExtremeCounts,
     MonteCarloPValue,
     PValueAdjustment,
 )
@@ -59,6 +60,7 @@ __all__ = [
     "CramerVonMises",
     "DAgostinoPearson",
     "DivergenceStatistic",
+    "ExtremeCounts",
     "FisherExact",
     "FlignerKilleen",
     "Friedman",

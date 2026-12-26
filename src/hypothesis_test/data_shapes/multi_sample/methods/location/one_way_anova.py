@@ -53,5 +53,6 @@ class OneWayAnova(MultiSampleTest):
             denominator_degrees = (num_groups**2 - 1) / (3 * spread)
         return HypothesisTestResult.from_outcome(
             stats.f_oneway(*samples, equal_var=self.is_variance_equal),
-            degrees_of_freedom=(num_groups - 1, denominator_degrees),
+            degrees_of_freedom=num_groups - 1,
+            denominator_degrees_of_freedom=denominator_degrees,
         )

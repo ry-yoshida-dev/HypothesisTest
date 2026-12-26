@@ -44,7 +44,7 @@ def test_one_sample_t_matches_the_formula_and_scipy(alternative: Alternative) ->
     interval = reference.confidence_interval(confidence_level=0.9)
     assert result.statistic == pytest.approx((mean - 5.0) / standard_error)
     assert result.p_value == pytest.approx(float(reference.pvalue))
-    assert result.degrees_of_freedom == (sample.size - 1,)
+    assert result.degrees_of_freedom == sample.size - 1
     assert result.confidence_interval is not None
     assert result.confidence_interval.low == pytest.approx(float(interval.low))
     assert result.confidence_interval.high == pytest.approx(float(interval.high))
@@ -115,7 +115,7 @@ def test_jarque_bera_matches_the_formula() -> None:
     assert result.statistic == pytest.approx(
         sample.size / 6 * (skewness**2 + (kurtosis - 3) ** 2 / 4)
     )
-    assert result.degrees_of_freedom == (2.0,)
+    assert result.degrees_of_freedom == 2.0
 
 
 def test_dagostino_pearson_needs_twenty_observations() -> None:

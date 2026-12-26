@@ -26,5 +26,5 @@ class AlexanderGovern(MultiSampleTest):
     @override
     def _compute(self, samples: list[Float64Array]) -> HypothesisTestResult:
         return HypothesisTestResult.from_outcome(
-            stats.alexandergovern(*samples), degrees_of_freedom=(len(samples) - 1,)
+            stats.alexandergovern(*samples), degrees_of_freedom=len(samples) - 1
         )

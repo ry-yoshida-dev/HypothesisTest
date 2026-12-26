@@ -6,6 +6,7 @@ from numpy.typing import ArrayLike, NDArray
 
 from ..options import Alternative
 from ..validation import ParameterValidator
+from .extreme_counts import ExtremeCounts
 
 
 class MonteCarloPValue:
@@ -27,7 +28,7 @@ class MonteCarloPValue:
     """
 
     @staticmethod
-    def count_extremes(observed: ArrayLike, simulated: ArrayLike) -> tuple[Int64Array, Int64Array]:
+    def count_extremes(observed: ArrayLike, simulated: ArrayLike) -> ExtremeCounts:
         """
         Count the simulated statistics at or beyond each observed statistic on either side.
 
@@ -43,9 +44,9 @@ class MonteCarloPValue:
 
         Returns
         -------
-        tuple[Int64Array, Int64Array]
+        ExtremeCounts
             Per observation, the number of simulated statistics greater than or equal to the
-            observed one, and the number less than or equal to it; both of shape (n,).
+            observed one, and the number less than or equal to it.
 
         Raises
         ------
@@ -74,7 +75,7 @@ class MonteCarloPValue:
         less: Int64Array = np.sum(
             simulated_array <= (observed_array + tolerance)[:, None], axis=1, dtype=np.int64
         )
-        return greater, less
+        return ExtremeCounts(greater=greater, less=less)
 
     @staticmethod
     def from_counts(
@@ -177,11 +178,13 @@ class MonteCarloPValue:
             raise ValueError(f"simulated must be 1-D, got shape {simulated_array.shape}")
         if simulated_array.size == 0:
             raise ValueError("simulated must not be empty")
-        greater, less = MonteCarloPValue.count_extremes(
+        counts: ExtremeCounts = MonteCarloPValue.count_extremes(
             np.array([observed], dtype=np.float64), simulated_array[None, :]
         )
         return float(
-            MonteCarloPValue.from_counts(greater, less, simulated_array.size, alternative)[0]
+            MonteCarloPValue.from_counts(
+                counts.greater, counts.less, simulated_array.size, alternative
+            )[0]
         )
 
     @staticmethod
