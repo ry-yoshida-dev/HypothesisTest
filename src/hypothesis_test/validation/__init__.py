@@ -1,4 +1,4 @@
-from .data_validator import DataValidator
-from .parameter_validator import ParameterValidator
+from .data import DataValidator
+from .parameter import ParameterValidator
 
 __all__ = ["DataValidator", "ParameterValidator"]

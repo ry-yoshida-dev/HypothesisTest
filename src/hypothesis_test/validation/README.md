@@ -8,5 +8,5 @@ Runtime checks of the options and data passed to tests that their types do not g
 
 | Component | Description |
 |-----------|-------------|
-| [parameter_validator.py](./parameter_validator.py) | `ParameterValidator`, checks of test options. |
-| [data_validator.py](./data_validator.py) | `DataValidator`, the conversion of samples and frequencies into validated arrays. |
+| [parameter.py](./parameter.py) | `ParameterValidator`, checks of test options. |
+| [data.py](./data.py) | `DataValidator`, the conversion of samples and frequencies into validated arrays. |
