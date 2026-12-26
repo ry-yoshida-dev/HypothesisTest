@@ -2,6 +2,7 @@ from .contingency_table import (
     ChiSquareIndependence,
     FisherExact,
     McNemar,
+    McNemarVariant,
 )
 from .goodness_of_fit import (
     Binomial,
@@ -14,4 +15,5 @@ __all__ = [
     "ChiSquareIndependence",
     "FisherExact",
     "McNemar",
+    "McNemarVariant",
 ]

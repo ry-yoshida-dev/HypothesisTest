@@ -4,7 +4,7 @@ from typing import override
 from array_type import Float64Array
 from scipy import stats
 
-from ......options import Alternative
+from ......alternative import Alternative
 from ......results import HypothesisTestResult
 from ......validation import ParameterValidator
 from ....method import TwoSampleMethod

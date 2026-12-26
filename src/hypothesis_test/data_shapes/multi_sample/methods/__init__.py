@@ -6,6 +6,7 @@ from .location import (
 )
 from .variance import (
     Bartlett,
+    Center,
     FlignerKilleen,
     Levene,
 )
@@ -13,6 +14,7 @@ from .variance import (
 __all__ = [
     "AlexanderGovern",
     "Bartlett",
+    "Center",
     "FlignerKilleen",
     "Friedman",
     "KruskalWallis",

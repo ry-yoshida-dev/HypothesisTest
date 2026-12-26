@@ -9,3 +9,4 @@
 | Component | Description |
 |-----------|-------------|
 | [test.py](./test.py) | `McNemar`, the test and its options. |
+| [variant.py](./variant.py) | `McNemarVariant`, the reference distribution of the test. |

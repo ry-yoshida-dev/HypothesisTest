@@ -5,11 +5,11 @@ import numpy as np
 from array_type import Float64Array
 from scipy import stats
 
-from ......options import Center
 from ......results import HypothesisTestResult
 from ......validation import ParameterValidator
 from ....method import MultiSampleMethod
 from ....test import MultiSampleTest
+from ..center import Center
 
 
 @dataclass(frozen=True)

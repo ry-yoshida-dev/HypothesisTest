@@ -5,8 +5,8 @@ from typing import override
 import numpy as np
 from array_type import Float64Array
 
+from ......alternative import Alternative
 from ......distributions import TDistribution
-from ......options import Alternative
 from ......results import HypothesisTestResult
 from ......validation import ParameterValidator
 from ....method import TwoSampleMethod

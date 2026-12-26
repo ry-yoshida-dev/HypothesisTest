@@ -3,7 +3,7 @@ from array_type import Float64Array
 from numpy.typing import ArrayLike, NDArray
 from scipy import stats
 
-from ..options import Alternative
+from ..alternative import Alternative
 from ..validation import ParameterValidator
 
 

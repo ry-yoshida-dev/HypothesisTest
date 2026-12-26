@@ -5,9 +5,9 @@ import numpy as np
 from array_type import Int64Array
 from scipy import stats
 
-from ......options import DivergenceStatistic
 from ......results import HypothesisTestResult
 from ......validation import ParameterValidator
+from ....divergence_statistic import DivergenceStatistic
 from ....method import CountMethod
 from ....test import CountTest
 

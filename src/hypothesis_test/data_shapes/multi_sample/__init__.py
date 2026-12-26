@@ -3,6 +3,7 @@ from .method_config import MultiSampleMethodConfig
 from .methods import (
     AlexanderGovern,
     Bartlett,
+    Center,
     FlignerKilleen,
     Friedman,
     KruskalWallis,
@@ -16,6 +17,7 @@ from .test import (
 __all__ = [
     "AlexanderGovern",
     "Bartlett",
+    "Center",
     "FlignerKilleen",
     "Friedman",
     "KruskalWallis",

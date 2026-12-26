@@ -4,11 +4,11 @@ from typing import override
 from array_type import Int64Array
 from scipy import stats
 
-from ......options import McNemarVariant
 from ......results import HypothesisTestResult
 from ......validation import ParameterValidator
 from ....method import CountMethod
 from ....test import CountTest
+from .variant import McNemarVariant
 
 
 @dataclass(frozen=True)

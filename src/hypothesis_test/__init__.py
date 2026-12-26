@@ -1,8 +1,10 @@
+from .alternative import Alternative
 from .data_shapes import (
     AlexanderGovern,
     Bartlett,
     Binomial,
     BrunnerMunzel,
+    Center,
     ChiSquareGoodnessOfFit,
     ChiSquareIndependence,
     CountMethod,
@@ -10,6 +12,7 @@ from .data_shapes import (
     CountTest,
     CramerVonMises,
     DAgostinoPearson,
+    DivergenceStatistic,
     FisherExact,
     FlignerKilleen,
     Friedman,
@@ -19,6 +22,7 @@ from .data_shapes import (
     Levene,
     MannWhitneyU,
     McNemar,
+    McNemarVariant,
     MethodConfig,
     MultiSampleMethod,
     MultiSampleMethodConfig,
@@ -38,12 +42,6 @@ from .data_shapes import (
 )
 from .distributions import (
     NormalDistribution,
-)
-from .options import (
-    Alternative,
-    Center,
-    DivergenceStatistic,
-    McNemarVariant,
 )
 from .p_values import (
     ExtremeCounts,

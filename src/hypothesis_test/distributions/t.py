@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from scipy import stats
 
-from ..options import Alternative
+from ..alternative import Alternative
 from ..results import ConfidenceInterval
 
 

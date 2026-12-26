@@ -4,7 +4,7 @@ import numpy as np
 from array_type import Float64Array, Int64Array
 from numpy.typing import ArrayLike, NDArray
 
-from ..options import Alternative
+from ..alternative import Alternative
 from ..validation import ParameterValidator
 from .extreme_counts import ExtremeCounts
 

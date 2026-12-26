@@ -1,3 +1,4 @@
+from .divergence_statistic import DivergenceStatistic
 from .method import CountMethod
 from .method_config import CountMethodConfig
 from .methods import (
@@ -6,6 +7,7 @@ from .methods import (
     ChiSquareIndependence,
     FisherExact,
     McNemar,
+    McNemarVariant,
 )
 from .test import (
     CountTest,
@@ -18,6 +20,8 @@ __all__ = [
     "CountMethod",
     "CountMethodConfig",
     "CountTest",
+    "DivergenceStatistic",
     "FisherExact",
     "McNemar",
+    "McNemarVariant",
 ]

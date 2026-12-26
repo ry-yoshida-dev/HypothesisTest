@@ -6,7 +6,7 @@ from array_type import Int64Array
 from scipy import stats
 from scipy.stats import contingency
 
-from ......options import Alternative
+from ......alternative import Alternative
 from ......results import ConfidenceInterval, HypothesisTestResult
 from ......validation import ParameterValidator
 from ....method import CountMethod
