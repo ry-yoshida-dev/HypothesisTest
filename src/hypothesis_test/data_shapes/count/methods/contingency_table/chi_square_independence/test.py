@@ -3,10 +3,10 @@ from typing import override
 
 import numpy as np
 from array_type import Int64Array
+from parameter_validator import ParameterValidator
 from scipy import stats
 
 from ......results import HypothesisTestResult
-from ......validation import ParameterValidator
 from ....divergence_statistic import DivergenceStatistic
 from ....method import CountMethod
 from ....test import CountTest
@@ -36,7 +36,7 @@ class ChiSquareIndependence(CountTest, method=CountMethod.CHI_SQUARE_INDEPENDENC
     shape = (None, None)
 
     def __post_init__(self) -> None:
-        ParameterValidator.require_members(DivergenceStatistic, divergence=self.divergence)
+        ParameterValidator.require_instances(DivergenceStatistic, divergence=self.divergence)
         ParameterValidator.require_booleans(is_corrected=self.is_corrected)
 
     @override

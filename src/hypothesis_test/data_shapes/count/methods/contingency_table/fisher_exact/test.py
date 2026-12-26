@@ -3,12 +3,12 @@ from typing import override
 
 import numpy as np
 from array_type import Int64Array
+from parameter_validator import ParameterValidator
 from scipy import stats
 from scipy.stats import contingency
 
 from ......alternative import Alternative
 from ......results import ConfidenceInterval, HypothesisTestResult
-from ......validation import ParameterValidator
 from ....method import CountMethod
 from ....test import CountTest
 
@@ -37,7 +37,7 @@ class FisherExact(CountTest, method=CountMethod.FISHER_EXACT):
     shape = (2, 2)
 
     def __post_init__(self) -> None:
-        ParameterValidator.require_members(Alternative, alternative=self.alternative)
+        ParameterValidator.require_instances(Alternative, alternative=self.alternative)
         ParameterValidator.require_open_unit_interval(confidence_level=self.confidence_level)
 
     @override

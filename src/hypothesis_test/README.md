@@ -14,4 +14,4 @@ Hypothesis tests behind one API: the tests grouped by the shape of their data, t
 | [results/](./results/README.md) | `HypothesisTestResult` and `ConfidenceInterval`. |
 | [distributions/](./distributions/README.md) | Reference distributions of t and z statistics. |
 | [p_values/](./p_values/README.md) | Monte Carlo p-values and adjustments for multiple comparisons. |
-| [validation/](./validation/README.md) | Runtime checks of test options and data. |
+| [validation/](./validation/README.md) | Runtime checks of the data passed to tests. |

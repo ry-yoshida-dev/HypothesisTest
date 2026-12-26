@@ -3,7 +3,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from ..validation import ParameterValidator
+from parameter_validator import ParameterValidator
+
 from .confidence_interval import ConfidenceInterval
 from .significance_outcome import SignificanceOutcome
 

@@ -2,10 +2,10 @@ from dataclasses import dataclass
 from typing import override
 
 from array_type import Int64Array
+from parameter_validator import ParameterValidator
 from scipy import stats
 
 from ......results import HypothesisTestResult
-from ......validation import ParameterValidator
 from ....method import CountMethod
 from ....test import CountTest
 from .variant import McNemarVariant
@@ -32,7 +32,7 @@ class McNemar(CountTest, method=CountMethod.MCNEMAR):
     shape = (2, 2)
 
     def __post_init__(self) -> None:
-        ParameterValidator.require_members(McNemarVariant, variant=self.variant)
+        ParameterValidator.require_instances(McNemarVariant, variant=self.variant)
 
     @override
     def _is_defined(self, counts: Int64Array) -> bool:

@@ -3,10 +3,10 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import stats
 
 from ......results import HypothesisTestResult
-from ......validation import ParameterValidator
 from ....method import MultiSampleMethod
 from ....test import MultiSampleTest
 

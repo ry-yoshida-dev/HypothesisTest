@@ -1,10 +1,10 @@
 import numpy as np
 from array_type import Float64Array
 from numpy.typing import ArrayLike, NDArray
+from parameter_validator import ParameterValidator
 from scipy import stats
 
 from ..alternative import Alternative
-from ..validation import ParameterValidator
 
 
 class NormalDistribution:
@@ -36,7 +36,7 @@ class NormalDistribution:
         TypeError
             If the alternative is not an Alternative.
         """
-        ParameterValidator.require_members(Alternative, alternative=alternative)
+        ParameterValidator.require_instances(Alternative, alternative=alternative)
         match alternative:
             case Alternative.TWO_SIDED:
                 return 2 * float(stats.norm.sf(abs(statistic)))
@@ -69,7 +69,7 @@ class NormalDistribution:
         ValueError
             If the statistics are not one-dimensional.
         """
-        ParameterValidator.require_members(Alternative, alternative=alternative)
+        ParameterValidator.require_instances(Alternative, alternative=alternative)
         array: NDArray[np.generic] = np.asarray(statistics)
         if array.dtype.kind not in "iuf":
             raise TypeError(f"statistics must be numeric, got dtype {array.dtype}")

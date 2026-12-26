@@ -3,10 +3,10 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import stats
 
 from ......results import HypothesisTestResult
-from ......validation import ParameterValidator
 from ....method import MultiSampleMethod
 from ....test import MultiSampleTest
 from ..center import Center
@@ -30,7 +30,7 @@ class FlignerKilleen(MultiSampleTest, method=MultiSampleMethod.FLIGNER_KILLEEN):
     center: Center = Center.MEDIAN
 
     def __post_init__(self) -> None:
-        ParameterValidator.require_members(Center, center=self.center)
+        ParameterValidator.require_instances(Center, center=self.center)
 
     @override
     def _is_defined(self, samples: list[Float64Array]) -> bool:

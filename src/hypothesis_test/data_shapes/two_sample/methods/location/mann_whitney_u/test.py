@@ -3,11 +3,11 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import stats
 
 from ......alternative import Alternative
 from ......results import HypothesisTestResult
-from ......validation import ParameterValidator
 from ....method import TwoSampleMethod
 from ....test import TwoSampleTest
 
@@ -36,7 +36,7 @@ class MannWhitneyU(TwoSampleTest, method=TwoSampleMethod.MANN_WHITNEY_U):
     min_samples = 1
 
     def __post_init__(self) -> None:
-        ParameterValidator.require_members(Alternative, alternative=self.alternative)
+        ParameterValidator.require_instances(Alternative, alternative=self.alternative)
         ParameterValidator.require_booleans(is_continuity_corrected=self.is_continuity_corrected)
 
     @override

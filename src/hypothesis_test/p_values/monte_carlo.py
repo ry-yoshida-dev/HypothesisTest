@@ -3,9 +3,9 @@ from typing import cast
 import numpy as np
 from array_type import Float64Array, Int64Array
 from numpy.typing import ArrayLike, NDArray
+from parameter_validator import ParameterValidator
 
 from ..alternative import Alternative
-from ..validation import ParameterValidator
 from .extreme_counts import ExtremeCounts
 
 
@@ -122,7 +122,7 @@ class MonteCarloPValue:
             raise TypeError(f"simulations must be an integer, got {simulations!r}")
         if simulations < 1:
             raise ValueError(f"simulations must be at least 1, got {simulations}")
-        ParameterValidator.require_members(Alternative, alternative=alternative)
+        ParameterValidator.require_instances(Alternative, alternative=alternative)
         greater_array: Int64Array = MonteCarloPValue._as_counts(
             "greater_counts", greater_counts, simulations
         )

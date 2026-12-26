@@ -2,11 +2,11 @@ from dataclasses import dataclass
 from typing import override
 
 from array_type import Int64Array
+from parameter_validator import ParameterValidator
 from scipy import stats
 
 from ......alternative import Alternative
 from ......results import ConfidenceInterval, HypothesisTestResult
-from ......validation import ParameterValidator
 from ....method import CountMethod
 from ....test import CountTest
 
@@ -40,7 +40,7 @@ class Binomial(CountTest, method=CountMethod.BINOMIAL):
         ParameterValidator.require_open_unit_interval(
             expected_proportion=self.expected_proportion, confidence_level=self.confidence_level
         )
-        ParameterValidator.require_members(Alternative, alternative=self.alternative)
+        ParameterValidator.require_instances(Alternative, alternative=self.alternative)
 
     @override
     def _compute(self, counts: Int64Array) -> HypothesisTestResult:

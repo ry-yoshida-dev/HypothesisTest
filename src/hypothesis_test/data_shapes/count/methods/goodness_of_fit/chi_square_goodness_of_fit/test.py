@@ -4,10 +4,10 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array, Int64Array
+from parameter_validator import ParameterValidator
 from scipy import stats
 
 from ......results import HypothesisTestResult
-from ......validation import ParameterValidator
 from ....divergence_statistic import DivergenceStatistic
 from ....method import CountMethod
 from ....test import CountTest
@@ -36,7 +36,7 @@ class ChiSquareGoodnessOfFit(CountTest, method=CountMethod.CHI_SQUARE_GOODNESS_O
     shape = (None,)
 
     def __post_init__(self) -> None:
-        ParameterValidator.require_members(DivergenceStatistic, divergence=self.divergence)
+        ParameterValidator.require_instances(DivergenceStatistic, divergence=self.divergence)
         if self.expected_proportions is None:
             return
         object.__setattr__(self, "expected_proportions", tuple(self.expected_proportions))

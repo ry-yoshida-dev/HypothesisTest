@@ -3,11 +3,11 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import stats
 
 from ......alternative import Alternative
 from ......results import HypothesisTestResult
-from ......validation import ParameterValidator
 from ....method import OneSampleMethod
 from ....test import OneSampleTest
 
@@ -37,7 +37,7 @@ class WilcoxonSignedRank(OneSampleTest, method=OneSampleMethod.WILCOXON_SIGNED_R
 
     def __post_init__(self) -> None:
         ParameterValidator.require_finite_numbers(population_median=self.population_median)
-        ParameterValidator.require_members(Alternative, alternative=self.alternative)
+        ParameterValidator.require_instances(Alternative, alternative=self.alternative)
 
     @override
     def _is_defined(self, sample: Float64Array) -> bool:

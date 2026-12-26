@@ -4,11 +4,11 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 
 from ......alternative import Alternative
 from ......distributions import TDistribution
 from ......results import HypothesisTestResult
-from ......validation import ParameterValidator
 from ....method import TwoSampleMethod
 from ....test import TwoSampleTest
 
@@ -43,7 +43,7 @@ class TwoSampleT(TwoSampleTest, method=TwoSampleMethod.T):
     def __post_init__(self) -> None:
         ParameterValidator.require_finite_numbers(mean_difference=self.mean_difference)
         ParameterValidator.require_booleans(is_variance_equal=self.is_variance_equal)
-        ParameterValidator.require_members(Alternative, alternative=self.alternative)
+        ParameterValidator.require_instances(Alternative, alternative=self.alternative)
         ParameterValidator.require_open_unit_interval(confidence_level=self.confidence_level)
 
     @override
