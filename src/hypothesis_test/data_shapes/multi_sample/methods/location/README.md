@@ -8,7 +8,7 @@ Tests of whether several samples are centered alike.
 
 | Component | Description |
 |-----------|-------------|
-| [one_way_anova.py](./one_way_anova.py) | `OneWayAnova`, whether the means are equal, by Welch's or Fisher's F-test. |
-| [alexander_govern.py](./alexander_govern.py) | `AlexanderGovern`, whether the means are equal, for unbalanced variances and sizes. |
-| [kruskal_wallis.py](./kruskal_wallis.py) | `KruskalWallis`, whether the samples come from one distribution, from ranks. |
-| [friedman.py](./friedman.py) | `Friedman`, whether repeated measures come from one distribution, from ranks within subjects. |
+| [one_way_anova/](./one_way_anova/README.md) | `OneWayAnova`, whether the means are equal, by Welch's or Fisher's F-test. |
+| [alexander_govern/](./alexander_govern/README.md) | `AlexanderGovern`, whether the means are equal, for unbalanced variances and sizes. |
+| [kruskal_wallis/](./kruskal_wallis/README.md) | `KruskalWallis`, whether the samples come from one distribution, from ranks. |
+| [friedman/](./friedman/README.md) | `Friedman`, whether repeated measures come from one distribution, from ranks within subjects. |

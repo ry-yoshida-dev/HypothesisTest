@@ -79,12 +79,12 @@ def test_presets_hold_the_defaults(shape: _Shape) -> None:
 
 
 def test_preset_folders_hold_the_test_modules() -> None:
-    # Presets mirror data_shapes/<shape>/methods/<family>/<test>.py.
+    # Presets mirror data_shapes/<shape>/methods/<family>/<test>/test.py.
     for shape in _SHAPES:
         for preset in _presets(shape):
             config = DataclassInitializer.build(shape.config_type, _load(preset))
             module: str = type(config.build_test()).__module__
-            family, name = module.split(".")[-2:]
+            family, name = module.split(".")[-3:-1]
             assert preset.name == f"{name}.yaml"
             assert f"/{shape.name}/{family}/" in str(preset)
 
