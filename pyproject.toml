@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hypothesis-test"
-version = "0.1.0"
+version = "0.1.1"
 authors = [
   { name = "Ryuto Yoshida" },
 ]
@@ -21,10 +21,10 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@main",
+    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@v0.1.0",
     "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git@v0.2.0",
     "numpy>=2.2",
-    "parameter-validator @ git+https://github.com/ry-yoshida-dev/ParameterValidator.git@main",
+    "parameter-validator @ git+https://github.com/ry-yoshida-dev/ParameterValidator.git@v0.1.0",
     "scipy>=1.16",
 ]
 
@@ -34,6 +34,11 @@ Homepage = "https://github.com/ry-yoshida-dev/HypothesisTest"
 
 [tool.uv]
 exclude-newer = "7 days"
+exclude-newer-package = {array-type = false, dataclass-initializer = false, dictconfig-handler = false, parameter-validator = false}
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
 
 [dependency-groups]
 dev = [
