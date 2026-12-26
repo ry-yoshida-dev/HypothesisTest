@@ -42,7 +42,7 @@ def test_two_sample_t_matches_scipy(is_variance_equal: bool, alternative: Altern
     interval = reference.confidence_interval(confidence_level=0.9)
     assert result.statistic == pytest.approx(float(reference.statistic))
     assert result.p_value == pytest.approx(float(reference.pvalue))
-    assert result.degrees_of_freedom == pytest.approx((float(reference.df),))
+    assert result.degrees_of_freedom == pytest.approx(float(reference.df))
     assert result.confidence_interval is not None
     assert result.confidence_interval.low == pytest.approx(float(interval.low))
     assert result.confidence_interval.high == pytest.approx(float(interval.high))
@@ -57,7 +57,7 @@ def test_two_sample_t_tests_the_hypothesized_difference() -> None:
 
 def test_two_sample_t_welch_is_defined_with_one_constant_sample() -> None:
     result = TwoSampleT().run([5.0, 5.0, 5.0], SECOND)
-    assert result.degrees_of_freedom == pytest.approx((len(SECOND) - 1,))
+    assert result.degrees_of_freedom == pytest.approx(len(SECOND) - 1)
     assert result.statistic == pytest.approx(
         (5.0 - float(np.mean(SECOND))) / (float(np.std(SECOND, ddof=1)) / math.sqrt(len(SECOND)))
     )

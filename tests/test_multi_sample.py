@@ -40,7 +40,8 @@ def test_one_way_anova_matches_the_formula() -> None:
     within: float = sum(np.sum((g - np.mean(g)) ** 2) for g in groups) / (pooled.size - 3)
     result = OneWayAnova(is_variance_equal=True).run(*groups)
     assert result.statistic == pytest.approx(between / within)
-    assert result.degrees_of_freedom == (2.0, pooled.size - 3.0)
+    assert result.degrees_of_freedom == 2.0
+    assert result.denominator_degrees_of_freedom == pooled.size - 3.0
 
 
 def test_one_way_anova_defaults_to_welch_like_the_two_sample_t_test() -> None:
@@ -54,7 +55,8 @@ def test_one_way_anova_of_two_groups_is_the_squared_t_test(is_variance_equal: bo
     assert t_test.statistic is not None
     assert anova.statistic == pytest.approx(t_test.statistic**2)
     assert anova.p_value == pytest.approx(t_test.p_value)
-    assert anova.degrees_of_freedom == pytest.approx((1.0, *t_test.degrees_of_freedom))
+    assert anova.degrees_of_freedom == 1.0
+    assert anova.denominator_degrees_of_freedom == pytest.approx(t_test.degrees_of_freedom)
 
 
 def test_one_way_anova_welch_matches_scipy() -> None:
@@ -74,7 +76,7 @@ def test_alexander_govern_matches_scipy() -> None:
     reference = stats.alexandergovern(GROUP_A, GROUP_B, GROUP_C)
     assert result.statistic == pytest.approx(float(reference.statistic))
     assert result.p_value == pytest.approx(float(reference.pvalue))
-    assert result.degrees_of_freedom == (2.0,)
+    assert result.degrees_of_freedom == 2.0
 
 
 def test_kruskal_wallis_matches_the_formula_without_ties() -> None:
@@ -150,7 +152,7 @@ def test_friedman_matches_the_formula_without_ties() -> None:
     ) - 3 * num_blocks * (num_groups + 1)
     result = Friedman().run(*blocks.T)
     assert result.statistic == pytest.approx(expected)
-    assert result.degrees_of_freedom == (2.0,)
+    assert result.degrees_of_freedom == 2.0
 
 
 def test_friedman_requires_three_aligned_measures() -> None:

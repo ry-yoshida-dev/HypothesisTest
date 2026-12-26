@@ -37,5 +37,6 @@ jobs:
           --with numpy==2.2.*
           --with scipy==1.16.*
           --with pytest
+          --with "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@auto-refactoring"
           --with-editable .
           pytest

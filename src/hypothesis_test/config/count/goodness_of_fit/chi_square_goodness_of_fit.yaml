@@ -1,0 +1,4 @@
+method: ChiSquareGoodnessOfFit
+parameters:
+  expected_proportions: null
+  divergence: pearson

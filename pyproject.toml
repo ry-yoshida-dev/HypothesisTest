@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hypothesis-test"
-version = "0.0.1"
+version = "0.1.0"
 authors = [
   { name = "Ryuto Yoshida" },
 ]
@@ -21,9 +21,11 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "numpy>=2.2",
-    "scipy>=1.16",
     "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@main",
+    "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git@v0.2.0",
+    "numpy>=2.2",
+    "parameter-validator @ git+https://github.com/ry-yoshida-dev/ParameterValidator.git@main",
+    "scipy>=1.16",
 ]
 
 [project.urls]
@@ -36,7 +38,9 @@ exclude-newer = "7 days"
 [dependency-groups]
 dev = [
     "basedpyright>=1.40.2",
+    "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@auto-refactoring",
     "mypy>=2.4.1",
+    "omegaconf>=2.3",
     "pytest>=9.2.0",
     "ruff>=0.17.3",
     "scipy-stubs>=1.16",
@@ -46,7 +50,7 @@ dev = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-hypothesis_test = ["py.typed"]
+hypothesis_test = ["py.typed", "config/*/*/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -65,7 +69,7 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B", "SIM", "ISC001", "ISC002", "D"]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "D", "ANN", "ISC001", "ISC002", "PGH003"]
 # Only public classes, methods, and functions need docstrings, and multi-line ones are the local style.
 ignore = ["E501", "D100", "D104", "D105", "D200", "D212"]
 
@@ -73,4 +77,4 @@ ignore = ["E501", "D100", "D104", "D105", "D200", "D212"]
 convention = "numpy"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["D"]
+"tests/**" = ["D100", "D101", "D102", "D103", "D104"]
