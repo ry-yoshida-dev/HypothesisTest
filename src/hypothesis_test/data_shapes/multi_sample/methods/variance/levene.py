@@ -8,11 +8,12 @@ from scipy import stats
 from .....options import Center
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import MultiSampleMethod
 from ...test import MultiSampleTest
 
 
 @dataclass(frozen=True)
-class Levene(MultiSampleTest):
+class Levene(MultiSampleTest, method=MultiSampleMethod.LEVENE):
     """
     Levene's test of whether several populations have equal variances.
 

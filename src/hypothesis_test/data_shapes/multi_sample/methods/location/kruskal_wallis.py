@@ -6,11 +6,12 @@ from array_type import Float64Array
 from scipy import stats
 
 from .....results import HypothesisTestResult
+from ...method import MultiSampleMethod
 from ...test import MultiSampleTest
 
 
 @dataclass(frozen=True)
-class KruskalWallis(MultiSampleTest):
+class KruskalWallis(MultiSampleTest, method=MultiSampleMethod.KRUSKAL_WALLIS):
     """
     Kruskal-Wallis H test of whether several samples come from one distribution.
 

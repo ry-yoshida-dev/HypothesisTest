@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from typing import ClassVar
 
@@ -7,23 +9,54 @@ from numpy.typing import ArrayLike
 
 from ...results import HypothesisTestResult
 from ...validation import DataValidator
+from .method import TwoSampleMethod
 
 
 class TwoSampleTest(ABC):
     """
     Test of a hypothesis comparing the distributions of two independent samples.
 
-    Concrete tests are frozen dataclasses of their options. They implement only the
-    computation on validated data that the test is defined for; this class handles
-    validation and undefined cases.
+    Concrete tests are frozen dataclasses of their options, and name their method in the
+    class statement, such as ``method=TwoSampleMethod.T``, which registers them for
+    `type_of`. They implement only the computation on validated data that the test is
+    defined for; this class handles validation and undefined cases.
 
     Attributes
     ----------
+    method : TwoSampleMethod
+        The method the concrete test implements.
     min_samples : int
         Fewest observations in each sample for which the test is defined.
     """
 
     min_samples: ClassVar[int] = 2
+
+    method: ClassVar[TwoSampleMethod]
+    _types: ClassVar[dict[TwoSampleMethod, type[TwoSampleTest]]] = {}
+
+    def __init_subclass__(cls, *, method: TwoSampleMethod) -> None:
+        super().__init_subclass__()
+        if method in TwoSampleTest._types:
+            raise TypeError(f"{method.value} already has a test")
+        cls.method = method
+        TwoSampleTest._types[method] = cls
+
+    @staticmethod
+    def type_of(method: TwoSampleMethod) -> type[TwoSampleTest]:
+        """
+        Get the test class of a method.
+
+        Parameters
+        ----------
+        method : TwoSampleMethod
+            The method.
+
+        Returns
+        -------
+        type[TwoSampleTest]
+            The registered test class.
+        """
+        return TwoSampleTest._types[method]
 
     def run(self, first: ArrayLike, second: ArrayLike) -> HypothesisTestResult:
         """

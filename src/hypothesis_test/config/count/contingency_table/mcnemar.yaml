@@ -1,0 +1,3 @@
+method: McNemar
+parameters:
+  variant: exact

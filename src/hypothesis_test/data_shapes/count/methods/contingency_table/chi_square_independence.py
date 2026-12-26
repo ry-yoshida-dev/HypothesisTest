@@ -8,11 +8,12 @@ from scipy import stats
 from .....options import DivergenceStatistic
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import CountMethod
 from ...test import CountTest
 
 
 @dataclass(frozen=True)
-class ChiSquareIndependence(CountTest):
+class ChiSquareIndependence(CountTest, method=CountMethod.CHI_SQUARE_INDEPENDENCE):
     """
     Chi-square test of whether the row and column variables of a contingency table are independent.
 

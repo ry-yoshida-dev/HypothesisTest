@@ -7,11 +7,12 @@ from scipy import stats
 
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import MultiSampleMethod
 from ...test import MultiSampleTest
 
 
 @dataclass(frozen=True)
-class OneWayAnova(MultiSampleTest):
+class OneWayAnova(MultiSampleTest, method=MultiSampleMethod.ONE_WAY_ANOVA):
     """
     One-way analysis of variance of whether several population means are equal.
 

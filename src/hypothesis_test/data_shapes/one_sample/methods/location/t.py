@@ -9,11 +9,12 @@ from .....distributions import TDistribution
 from .....options import Alternative
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import OneSampleMethod
 from ...test import OneSampleTest
 
 
 @dataclass(frozen=True)
-class OneSampleT(OneSampleTest):
+class OneSampleT(OneSampleTest, method=OneSampleMethod.T):
     """
     One-sample t-test of whether the population mean equals a value.
 

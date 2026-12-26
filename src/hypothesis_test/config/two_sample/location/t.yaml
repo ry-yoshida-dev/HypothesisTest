@@ -1,0 +1,6 @@
+method: T
+parameters:
+  mean_difference: 0.0
+  is_variance_equal: false
+  alternative: two-sided
+  confidence_level: 0.95

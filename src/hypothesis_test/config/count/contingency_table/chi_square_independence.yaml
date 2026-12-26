@@ -1,0 +1,4 @@
+method: ChiSquareIndependence
+parameters:
+  divergence: pearson
+  is_corrected: true

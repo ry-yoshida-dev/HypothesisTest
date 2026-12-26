@@ -24,6 +24,7 @@ dependencies = [
     "numpy>=2.2",
     "scipy>=1.16",
     "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@9000dfb88da405c2bff976895afdfff6a76096b4",
+    "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git@2d80f056935ae545f61230bdefd7dbf47382bf65",
 ]
 
 [project.urls]
@@ -36,7 +37,9 @@ exclude-newer = "7 days"
 [dependency-groups]
 dev = [
     "basedpyright>=1.40.2",
+    "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@96b0b584648362812e3e9eb847f93c3fbbb1a67f",
     "mypy>=2.4.1",
+    "omegaconf>=2.3",
     "pytest>=9.2.0",
     "ruff>=0.17.3",
     "scipy-stubs>=1.16",
@@ -46,7 +49,7 @@ dev = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-hypothesis_test = ["py.typed"]
+hypothesis_test = ["py.typed", "config/*/*/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

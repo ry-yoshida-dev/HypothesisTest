@@ -8,11 +8,12 @@ from scipy import stats
 from .....options import Alternative
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import OneSampleMethod
 from ...test import OneSampleTest
 
 
 @dataclass(frozen=True)
-class Sign(OneSampleTest):
+class Sign(OneSampleTest, method=OneSampleMethod.SIGN):
     """
     Sign test of whether the population median equals a value.
 

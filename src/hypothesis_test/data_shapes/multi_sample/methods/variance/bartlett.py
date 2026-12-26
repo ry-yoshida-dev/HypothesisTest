@@ -6,11 +6,12 @@ from array_type import Float64Array
 from scipy import stats
 
 from .....results import HypothesisTestResult
+from ...method import MultiSampleMethod
 from ...test import MultiSampleTest
 
 
 @dataclass(frozen=True)
-class Bartlett(MultiSampleTest):
+class Bartlett(MultiSampleTest, method=MultiSampleMethod.BARTLETT):
     """
     Bartlett's test of whether several normal populations have equal variances.
 

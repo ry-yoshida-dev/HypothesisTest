@@ -1,0 +1,4 @@
+method: MannWhitneyU
+parameters:
+  alternative: two-sided
+  is_continuity_corrected: true

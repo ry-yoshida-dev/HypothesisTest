@@ -1,0 +1,4 @@
+method: WilcoxonSignedRank
+parameters:
+  population_median: 0.0
+  alternative: two-sided

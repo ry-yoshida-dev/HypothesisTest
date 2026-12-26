@@ -7,11 +7,12 @@ from scipy import stats
 from .....options import Alternative
 from .....results import ConfidenceInterval, HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import CountMethod
 from ...test import CountTest
 
 
 @dataclass(frozen=True)
-class Binomial(CountTest):
+class Binomial(CountTest, method=CountMethod.BINOMIAL):
     """
     Exact binomial test of whether the probability of success equals a value.
 

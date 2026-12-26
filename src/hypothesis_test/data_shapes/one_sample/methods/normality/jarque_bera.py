@@ -6,11 +6,12 @@ from array_type import Float64Array
 from scipy import stats
 
 from .....results import HypothesisTestResult
+from ...method import OneSampleMethod
 from ...test import OneSampleTest
 
 
 @dataclass(frozen=True)
-class JarqueBera(OneSampleTest):
+class JarqueBera(OneSampleTest, method=OneSampleMethod.JARQUE_BERA):
     """
     Jarque-Bera test of whether a sample comes from a normal distribution.
 

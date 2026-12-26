@@ -9,11 +9,12 @@ from .....distributions import TDistribution
 from .....options import Alternative
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import TwoSampleMethod
 from ...test import TwoSampleTest
 
 
 @dataclass(frozen=True)
-class TwoSampleT(TwoSampleTest):
+class TwoSampleT(TwoSampleTest, method=TwoSampleMethod.T):
     """
     Two-sample t-test of whether the difference between two population means equals a value.
 

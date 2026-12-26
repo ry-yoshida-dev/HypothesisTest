@@ -8,11 +8,12 @@ from scipy import stats
 from .....options import Alternative
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import TwoSampleMethod
 from ...test import TwoSampleTest
 
 
 @dataclass(frozen=True)
-class BrunnerMunzel(TwoSampleTest):
+class BrunnerMunzel(TwoSampleTest, method=TwoSampleMethod.BRUNNER_MUNZEL):
     """
     Brunner-Munzel test of whether a value from one sample is as likely to be larger as smaller.
 

@@ -8,11 +8,12 @@ from scipy import stats
 from .....options import Alternative
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import OneSampleMethod
 from ...test import OneSampleTest
 
 
 @dataclass(frozen=True)
-class WilcoxonSignedRank(OneSampleTest):
+class WilcoxonSignedRank(OneSampleTest, method=OneSampleMethod.WILCOXON_SIGNED_RANK):
     """
     Wilcoxon signed-rank test of whether a symmetric distribution is centered at a value.
 

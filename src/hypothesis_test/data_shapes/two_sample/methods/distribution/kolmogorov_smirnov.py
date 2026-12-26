@@ -7,11 +7,12 @@ from scipy import stats
 from .....options import Alternative
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import TwoSampleMethod
 from ...test import TwoSampleTest
 
 
 @dataclass(frozen=True)
-class KolmogorovSmirnov(TwoSampleTest):
+class KolmogorovSmirnov(TwoSampleTest, method=TwoSampleMethod.KOLMOGOROV_SMIRNOV):
     """
     Two-sample Kolmogorov-Smirnov test of whether two samples come from one distribution.
 

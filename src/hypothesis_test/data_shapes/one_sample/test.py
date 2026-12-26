@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from typing import ClassVar
 
@@ -7,6 +9,7 @@ from numpy.typing import ArrayLike
 
 from ...results import HypothesisTestResult
 from ...validation import DataValidator
+from .method import OneSampleMethod
 
 
 class OneSampleTest(ABC):
@@ -14,17 +17,47 @@ class OneSampleTest(ABC):
     Test of a hypothesis about the distribution of one sample.
 
     A paired test is a one-sample test of the differences between pairs, which
-    `run_paired` takes. Concrete tests are frozen dataclasses of their options. They
-    implement only the computation on validated data that the test is defined for;
-    this class handles validation and undefined cases.
+    `run_paired` takes. Concrete tests are frozen dataclasses of their options, and name
+    their method in the class statement, such as ``method=OneSampleMethod.T``, which
+    registers them for `type_of`. They implement only the computation on validated data
+    that the test is defined for; this class handles validation and undefined cases.
 
     Attributes
     ----------
+    method : OneSampleMethod
+        The method the concrete test implements.
     min_samples : int
         Fewest observations for which the test is defined.
     """
 
     min_samples: ClassVar[int] = 2
+
+    method: ClassVar[OneSampleMethod]
+    _types: ClassVar[dict[OneSampleMethod, type[OneSampleTest]]] = {}
+
+    def __init_subclass__(cls, *, method: OneSampleMethod) -> None:
+        super().__init_subclass__()
+        if method in OneSampleTest._types:
+            raise TypeError(f"{method.value} already has a test")
+        cls.method = method
+        OneSampleTest._types[method] = cls
+
+    @staticmethod
+    def type_of(method: OneSampleMethod) -> type[OneSampleTest]:
+        """
+        Get the test class of a method.
+
+        Parameters
+        ----------
+        method : OneSampleMethod
+            The method.
+
+        Returns
+        -------
+        type[OneSampleTest]
+            The registered test class.
+        """
+        return OneSampleTest._types[method]
 
     def run(self, sample: ArrayLike) -> HypothesisTestResult:
         """

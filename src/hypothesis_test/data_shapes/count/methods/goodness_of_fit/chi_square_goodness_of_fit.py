@@ -9,11 +9,12 @@ from scipy import stats
 from .....options import DivergenceStatistic
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import CountMethod
 from ...test import CountTest
 
 
 @dataclass(frozen=True)
-class ChiSquareGoodnessOfFit(CountTest):
+class ChiSquareGoodnessOfFit(CountTest, method=CountMethod.CHI_SQUARE_GOODNESS_OF_FIT):
     """
     Chi-square goodness-of-fit test of whether categories occur with given proportions.
 

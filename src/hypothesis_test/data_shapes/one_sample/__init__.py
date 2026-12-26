@@ -1,3 +1,5 @@
+from .method import OneSampleMethod
+from .method_config import OneSampleMethodConfig
 from .methods import (
     DAgostinoPearson,
     JarqueBera,
@@ -13,6 +15,8 @@ from .test import (
 __all__ = [
     "DAgostinoPearson",
     "JarqueBera",
+    "OneSampleMethod",
+    "OneSampleMethodConfig",
     "OneSampleT",
     "OneSampleTest",
     "ShapiroWilk",

@@ -9,11 +9,12 @@ from scipy.stats import contingency
 from .....options import Alternative
 from .....results import ConfidenceInterval, HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import CountMethod
 from ...test import CountTest
 
 
 @dataclass(frozen=True)
-class FisherExact(CountTest):
+class FisherExact(CountTest, method=CountMethod.FISHER_EXACT):
     """
     Fisher's exact test of whether the odds ratio of a 2 x 2 contingency table is one.
 

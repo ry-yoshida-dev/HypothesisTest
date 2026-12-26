@@ -16,3 +16,4 @@ Unit tests for the `hypothesis_test` package: published formulas, identities bet
 | [test_two_sample.py](test_two_sample.py) | Tests for `data_shapes.two_sample`. |
 | [test_multi_sample.py](test_multi_sample.py) | Tests for `data_shapes.multi_sample`. |
 | [test_count.py](test_count.py) | Tests for `data_shapes.count`. |
+| [test_method_config.py](test_method_config.py) | Tests for the method configs and the YAML presets. |

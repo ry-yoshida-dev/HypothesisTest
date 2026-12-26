@@ -1,3 +1,5 @@
+from .method import MultiSampleMethod
+from .method_config import MultiSampleMethodConfig
 from .methods import (
     AlexanderGovern,
     Bartlett,
@@ -18,6 +20,8 @@ __all__ = [
     "Friedman",
     "KruskalWallis",
     "Levene",
+    "MultiSampleMethod",
+    "MultiSampleMethodConfig",
     "MultiSampleTest",
     "OneWayAnova",
 ]

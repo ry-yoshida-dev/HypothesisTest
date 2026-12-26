@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from typing import ClassVar
 
@@ -7,18 +9,22 @@ from numpy.typing import ArrayLike, NDArray
 
 from ...results import HypothesisTestResult
 from ...validation import DataValidator
+from .method import MultiSampleMethod
 
 
 class MultiSampleTest(ABC):
     """
     Test of a hypothesis comparing the distributions of several samples.
 
-    Concrete tests are frozen dataclasses of their options. They implement only the
-    computation on validated data that the test is defined for; this class handles
-    validation and undefined cases.
+    Concrete tests are frozen dataclasses of their options, and name their method in the
+    class statement, such as ``method=MultiSampleMethod.LEVENE``, which registers them
+    for `type_of`. They implement only the computation on validated data that the test
+    is defined for; this class handles validation and undefined cases.
 
     Attributes
     ----------
+    method : MultiSampleMethod
+        The method the concrete test implements.
     min_groups : int
         Fewest samples the test compares.
     min_samples : int
@@ -31,6 +37,33 @@ class MultiSampleTest(ABC):
     min_groups: ClassVar[int] = 2
     min_samples: ClassVar[int] = 2
     is_repeated_measures: ClassVar[bool] = False
+
+    method: ClassVar[MultiSampleMethod]
+    _types: ClassVar[dict[MultiSampleMethod, type[MultiSampleTest]]] = {}
+
+    def __init_subclass__(cls, *, method: MultiSampleMethod) -> None:
+        super().__init_subclass__()
+        if method in MultiSampleTest._types:
+            raise TypeError(f"{method.value} already has a test")
+        cls.method = method
+        MultiSampleTest._types[method] = cls
+
+    @staticmethod
+    def type_of(method: MultiSampleMethod) -> type[MultiSampleTest]:
+        """
+        Get the test class of a method.
+
+        Parameters
+        ----------
+        method : MultiSampleMethod
+            The method.
+
+        Returns
+        -------
+        type[MultiSampleTest]
+            The registered test class.
+        """
+        return MultiSampleTest._types[method]
 
     def run(self, *samples: ArrayLike) -> HypothesisTestResult:
         """

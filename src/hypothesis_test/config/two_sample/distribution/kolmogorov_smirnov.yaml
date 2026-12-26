@@ -1,0 +1,3 @@
+method: KolmogorovSmirnov
+parameters:
+  alternative: two-sided

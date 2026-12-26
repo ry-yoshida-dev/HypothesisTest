@@ -6,11 +6,12 @@ from array_type import Float64Array
 from scipy import stats
 
 from .....results import HypothesisTestResult
+from ...method import OneSampleMethod
 from ...test import OneSampleTest
 
 
 @dataclass(frozen=True)
-class DAgostinoPearson(OneSampleTest):
+class DAgostinoPearson(OneSampleTest, method=OneSampleMethod.DAGOSTINO_PEARSON):
     """
     D'Agostino-Pearson omnibus test of whether a sample comes from a normal distribution.
 

@@ -6,11 +6,12 @@ from array_type import Float64Array
 from scipy import stats
 
 from .....results import HypothesisTestResult
+from ...method import MultiSampleMethod
 from ...test import MultiSampleTest
 
 
 @dataclass(frozen=True)
-class AlexanderGovern(MultiSampleTest):
+class AlexanderGovern(MultiSampleTest, method=MultiSampleMethod.ALEXANDER_GOVERN):
     """
     Alexander-Govern test of whether several population means are equal.
 

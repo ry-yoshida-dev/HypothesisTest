@@ -7,11 +7,12 @@ from array_type import Float64Array
 from scipy import stats
 
 from .....results import HypothesisTestResult
+from ...method import OneSampleMethod
 from ...test import OneSampleTest
 
 
 @dataclass(frozen=True)
-class ShapiroWilk(OneSampleTest):
+class ShapiroWilk(OneSampleTest, method=OneSampleMethod.SHAPIRO_WILK):
     """
     Shapiro-Wilk test of whether a sample comes from a normal distribution.
 

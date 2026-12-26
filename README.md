@@ -48,3 +48,15 @@ from hypothesis_test import FisherExact, PValueAdjustment
 print(FisherExact().run([[8, 2], [1, 5]]).confidence_interval)
 print(PValueAdjustment.HOLM.adjust([0.01, 0.04, 0.03]))
 ```
+
+Build a test from a config section that names the method and its options, as in a Hydra config; the package's `config/` folder holds a preset of every test:
+
+```python
+from dataclass_initializer import DataclassInitializer
+from omegaconf import OmegaConf
+from hypothesis_test import TwoSampleMethodConfig
+
+cfg = OmegaConf.create({"method": "MannWhitneyU", "parameters": {"alternative": "greater"}})
+test = DataclassInitializer.build(TwoSampleMethodConfig, cfg).build_test()
+print(test.run(treated, control).p_value)
+```

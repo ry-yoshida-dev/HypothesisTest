@@ -8,11 +8,12 @@ from scipy import stats
 from .....options import Alternative
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import TwoSampleMethod
 from ...test import TwoSampleTest
 
 
 @dataclass(frozen=True)
-class MannWhitneyU(TwoSampleTest):
+class MannWhitneyU(TwoSampleTest, method=TwoSampleMethod.MANN_WHITNEY_U):
     """
     Mann-Whitney U test of whether one sample tends to take larger values than the other.
 

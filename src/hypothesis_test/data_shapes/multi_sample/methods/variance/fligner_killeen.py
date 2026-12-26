@@ -8,11 +8,12 @@ from scipy import stats
 from .....options import Center
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import MultiSampleMethod
 from ...test import MultiSampleTest
 
 
 @dataclass(frozen=True)
-class FlignerKilleen(MultiSampleTest):
+class FlignerKilleen(MultiSampleTest, method=MultiSampleMethod.FLIGNER_KILLEEN):
     """
     Fligner-Killeen test of whether several populations have equal variances.
 

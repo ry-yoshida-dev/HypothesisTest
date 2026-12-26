@@ -2,13 +2,14 @@
 
 ## Overview
 
-Hypothesis tests behind one API: the tests grouped by the shape of their data, and the results, options, reference distributions, p-value tools, and validation they share.
+Hypothesis tests behind one API: the tests grouped by the shape of their data, their YAML presets, and the results, options, reference distributions, p-value tools, and validation they share.
 
 ## Components
 
 | Component | Description |
 |-----------|-------------|
 | [data_shapes/](./data_shapes/README.md) | The tests, one folder per shape of data. |
+| [config/](./config/README.md) | YAML presets of every test at its defaults. |
 | [options/](./options/README.md) | Enumerations that tests take as options. |
 | [results/](./results/README.md) | `HypothesisTestResult` and `ConfidenceInterval`. |
 | [distributions/](./distributions/README.md) | Reference distributions of t and z statistics. |

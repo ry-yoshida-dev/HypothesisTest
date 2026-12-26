@@ -1,3 +1,5 @@
+from .method import TwoSampleMethod
+from .method_config import TwoSampleMethodConfig
 from .methods import (
     BrunnerMunzel,
     CramerVonMises,
@@ -14,6 +16,8 @@ __all__ = [
     "CramerVonMises",
     "KolmogorovSmirnov",
     "MannWhitneyU",
+    "TwoSampleMethod",
+    "TwoSampleMethodConfig",
     "TwoSampleT",
     "TwoSampleTest",
 ]

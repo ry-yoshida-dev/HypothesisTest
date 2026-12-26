@@ -4,8 +4,8 @@ from .kruskal_wallis import KruskalWallis
 from .one_way_anova import OneWayAnova
 
 __all__ = [
-    "OneWayAnova",
     "AlexanderGovern",
-    "KruskalWallis",
     "Friedman",
+    "KruskalWallis",
+    "OneWayAnova",
 ]

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from typing import ClassVar
 
@@ -7,24 +9,55 @@ from numpy.typing import ArrayLike
 
 from ...results import HypothesisTestResult
 from ...validation import DataValidator
+from .method import CountMethod
 
 
 class CountTest(ABC):
     """
     Test of a hypothesis about categorical data summarized as frequencies.
 
-    Concrete tests are frozen dataclasses of their options. They implement only the
-    computation on validated data that the test is defined for; this class handles
-    validation and undefined cases.
+    Concrete tests are frozen dataclasses of their options, and name their method in the
+    class statement, such as ``method=CountMethod.BINOMIAL``, which registers them for
+    `type_of`. They implement only the computation on validated data that the test is
+    defined for; this class handles validation and undefined cases.
 
     Attributes
     ----------
+    method : CountMethod
+        The method the concrete test implements.
     shape : tuple[int | None, ...]
         Shape of the frequencies the test takes, with None for a dimension of any
         length from 2.
     """
 
     shape: ClassVar[tuple[int | None, ...]]
+
+    method: ClassVar[CountMethod]
+    _types: ClassVar[dict[CountMethod, type[CountTest]]] = {}
+
+    def __init_subclass__(cls, *, method: CountMethod) -> None:
+        super().__init_subclass__()
+        if method in CountTest._types:
+            raise TypeError(f"{method.value} already has a test")
+        cls.method = method
+        CountTest._types[method] = cls
+
+    @staticmethod
+    def type_of(method: CountMethod) -> type[CountTest]:
+        """
+        Get the test class of a method.
+
+        Parameters
+        ----------
+        method : CountMethod
+            The method.
+
+        Returns
+        -------
+        type[CountTest]
+            The registered test class.
+        """
+        return CountTest._types[method]
 
     def run(self, counts: ArrayLike) -> HypothesisTestResult:
         """

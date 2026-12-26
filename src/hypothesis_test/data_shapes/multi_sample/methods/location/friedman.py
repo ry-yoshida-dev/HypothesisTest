@@ -6,11 +6,12 @@ from array_type import Float64Array
 from scipy import stats
 
 from .....results import HypothesisTestResult
+from ...method import MultiSampleMethod
 from ...test import MultiSampleTest
 
 
 @dataclass(frozen=True)
-class Friedman(MultiSampleTest):
+class Friedman(MultiSampleTest, method=MultiSampleMethod.FRIEDMAN):
     """
     Friedman test of whether repeated measures of the same subjects come from one distribution.
 

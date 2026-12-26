@@ -7,11 +7,12 @@ from scipy import stats
 from .....options import McNemarVariant
 from .....results import HypothesisTestResult
 from .....validation import ParameterValidator
+from ...method import CountMethod
 from ...test import CountTest
 
 
 @dataclass(frozen=True)
-class McNemar(CountTest):
+class McNemar(CountTest, method=CountMethod.MCNEMAR):
     """
     McNemar's test of whether paired binary outcomes change in either direction equally often.
 

@@ -5,11 +5,12 @@ from array_type import Float64Array
 from scipy import stats
 
 from .....results import HypothesisTestResult
+from ...method import TwoSampleMethod
 from ...test import TwoSampleTest
 
 
 @dataclass(frozen=True)
-class CramerVonMises(TwoSampleTest):
+class CramerVonMises(TwoSampleTest, method=TwoSampleMethod.CRAMER_VON_MISES):
     """
     Two-sample Cramér-von Mises test of whether two samples come from one distribution.
 
