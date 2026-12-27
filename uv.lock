@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-20T23:53:39.103229Z"
+exclude-newer = "2026-12-20T23:53:42.282587Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -140,7 +140,7 @@ wheels = [
 
 [[package]]
 name = "hypothesis-test"
-version = "0.1.1"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "array-type" },
