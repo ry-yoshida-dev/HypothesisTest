@@ -11,7 +11,7 @@ Unit tests for the `hypothesis_test` package: published formulas, identities bet
 | [test_result.py](test_result.py) | Tests for `HypothesisTestResult`. |
 | [test_p_value_adjustment.py](test_p_value_adjustment.py) | Tests for `PValueAdjustment`. |
 | [test_normal_distribution.py](test_normal_distribution.py) | Tests for `NormalDistribution`. |
-| [test_monte_carlo_p_value.py](test_monte_carlo_p_value.py) | Tests for `MonteCarloPValue`. |
+| [test_monte_carlo_p_value_calculator.py](test_monte_carlo_p_value_calculator.py) | Tests for `MonteCarloPValueCalculator`. |
 | [test_one_sample.py](test_one_sample.py) | Tests for `data_shapes.one_sample`. |
 | [test_two_sample.py](test_two_sample.py) | Tests for `data_shapes.two_sample`. |
 | [test_multi_sample.py](test_multi_sample.py) | Tests for `data_shapes.multi_sample`. |

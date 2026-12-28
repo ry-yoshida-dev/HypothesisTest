@@ -9,7 +9,7 @@ from ..alternative import Alternative
 from .extreme_counts import ExtremeCounts
 
 
-class MonteCarloPValue:
+class MonteCarloPValueCalculator:
     """
     p-values of observed statistics against statistics simulated under the null hypothesis.
 
@@ -56,8 +56,10 @@ class MonteCarloPValue:
             If the shapes do not match, an observed statistic is not finite, or a simulated
             statistic is NaN.
         """
-        observed_array: Float64Array = MonteCarloPValue._as_floats("observed", observed)
-        simulated_array: Float64Array = MonteCarloPValue._as_floats("simulated", simulated)
+        observed_array: Float64Array = MonteCarloPValueCalculator._as_floats("observed", observed)
+        simulated_array: Float64Array = MonteCarloPValueCalculator._as_floats(
+            "simulated", simulated
+        )
         if observed_array.ndim != 1:
             raise ValueError(f"observed must be 1-D, got shape {observed_array.shape}")
         if simulated_array.ndim != 2 or simulated_array.shape[0] != observed_array.size:
@@ -123,10 +125,10 @@ class MonteCarloPValue:
         if simulations < 1:
             raise ValueError(f"simulations must be at least 1, got {simulations}")
         ParameterValidator.require_instances(Alternative, alternative=alternative)
-        greater_array: Int64Array = MonteCarloPValue._as_counts(
+        greater_array: Int64Array = MonteCarloPValueCalculator._as_counts(
             "greater_counts", greater_counts, simulations
         )
-        less_array: Int64Array = MonteCarloPValue._as_counts(
+        less_array: Int64Array = MonteCarloPValueCalculator._as_counts(
             "less_counts", less_counts, simulations
         )
         if greater_array.shape != less_array.shape:
@@ -173,16 +175,18 @@ class MonteCarloPValue:
             one-dimensional or are empty, or a simulated statistic is NaN.
         """
         ParameterValidator.require_finite_numbers(observed=observed)
-        simulated_array: Float64Array = MonteCarloPValue._as_floats("simulated", simulated)
+        simulated_array: Float64Array = MonteCarloPValueCalculator._as_floats(
+            "simulated", simulated
+        )
         if simulated_array.ndim != 1:
             raise ValueError(f"simulated must be 1-D, got shape {simulated_array.shape}")
         if simulated_array.size == 0:
             raise ValueError("simulated must not be empty")
-        counts: ExtremeCounts = MonteCarloPValue.count_extremes(
+        counts: ExtremeCounts = MonteCarloPValueCalculator.count_extremes(
             np.array([observed], dtype=np.float64), simulated_array[None, :]
         )
         return float(
-            MonteCarloPValue.from_counts(
+            MonteCarloPValueCalculator.from_counts(
                 counts.greater, counts.less, simulated_array.size, alternative
             )[0]
         )

@@ -45,7 +45,7 @@ from .distributions import (
 )
 from .p_values import (
     ExtremeCounts,
-    MonteCarloPValue,
+    MonteCarloPValueCalculator,
     PValueAdjustment,
 )
 from .results import (
@@ -82,7 +82,7 @@ __all__ = [
     "McNemar",
     "McNemarVariant",
     "MethodConfig",
-    "MonteCarloPValue",
+    "MonteCarloPValueCalculator",
     "MultiSampleMethod",
     "MultiSampleMethodConfig",
     "MultiSampleTest",
